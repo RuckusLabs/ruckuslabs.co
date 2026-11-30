@@ -13,12 +13,13 @@
 }
 
 :root {
-  --paper: #faf9f6;
+  --paper: #fafaf3;
   --ink: #002233;
   --muted: #4d5c61;
-  --rule: #d7dbd7;
+  --rule: #d8deca;
   --accent: #ddff55;
-  --focus: #166782;
+  --focus: #446818;
+  --gradient-03: linear-gradient(180deg, #ddff55, #c0d6ea);
   --sans: "DM Sans", system-ui, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
 }
@@ -82,6 +83,11 @@ a:hover {
 }
 .brand svg {
   display: block;
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--gradient-03);
 }
 .brand-word {
   line-height: 1.2;
@@ -117,11 +123,14 @@ a.brand:hover {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+  background: linear-gradient(130deg, #f5f8e8 0%, var(--paper) 47%, #f8f9ef 100%);
 }
+.home .wrap { width: min(77rem, calc(100% - 2 * clamp(1.25rem, 5vw, 5rem))); }
+.device-word { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .035em; text-decoration-thickness: .075em; text-decoration-skip-ink: none; }
 .hero {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
   align-items: center;
   gap: clamp(1rem, 4vw, 4rem);
   padding-block: clamp(2.5rem, 7vh, 5rem);
@@ -143,13 +152,13 @@ a.brand:hover {
   min-height: 44px;
   padding: 0.65rem 1.1rem;
   border-radius: 0.4rem;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--accent);
   font-weight: 550;
   text-decoration: none;
 }
 .beta:hover {
-  background: #184352;
+  background: #c9ee40;
   text-decoration: none;
 }
 
@@ -157,7 +166,8 @@ a.brand:hover {
   justify-self: center;
   display: block;
   height: auto;
-  width: min(100%, 31rem);
+  width: 100%;
+  margin: 0;
 }
 
 footer.wrap {
@@ -188,7 +198,7 @@ footer nav span {
   text-decoration: none;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 49rem) {
   .mast {
     padding-block: 0.85rem;
   }
@@ -205,7 +215,7 @@ footer nav span {
     margin-block: 0.9rem 1.15rem;
   }
   .session {
-    width: min(100%, 23rem);
+    width: min(100%, 37rem);
   }
   footer.wrap {
     padding-block: 0.5rem 1rem;

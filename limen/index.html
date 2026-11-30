@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#fafaf3" />
     <title>Limen | Your Mac. From your iPhone.</title>
     <meta
       name="description"
@@ -19,10 +19,12 @@
     <meta property="og:url" content="https://ruckuslabs.co/limen/" />
     <meta
       property="og:image"
-      content="https://ruckuslabs.co/limen/assets/social-preview.jpg?v=2"
+      content="https://ruckuslabs.co/limen/assets/social-preview.jpg?v=3"
     />
-    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="icon" type="image/png" href="./assets/icon.png?v=3" />
     <link rel="stylesheet" href="./assets/site.css" />
+    <link rel="stylesheet" href="./assets/demo.css" />
+    <script src="./assets/demo.js" defer></script>
   </head>
   <body class="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +40,7 @@
     </header>
     <main id="main" class="hero wrap">
       <div class="intro">
-        <h1>Your Mac.<br />From your iPhone.</h1>
+        <h1>Your Mac.<br />From your <span class="device-word">iPhone.</span></h1>
         <p>Use your Mac’s apps and files over Tailscale.</p>
         <a
           class="beta"
@@ -46,21 +48,70 @@
           >Request beta access</a
         >
       </div>
-      <img
-        class="session"
-        src="./assets/iphone-duo-finder.webp?v=2"
-        width="1386"
-        height="990"
-        fetchpriority="high"
-        alt="An unfolded iPhone Duo showing the full Mac desktop, from the Finder menu bar to the Dock, with Limen’s toolbar in the lower right."
-      />
+      <figure class="session" id="session-demo" aria-label="Interactive Limen demo on an unfolded iPhone Duo">
+        <img class="session-poster" src="./assets/iphone-duo-finder.webp?v=3" width="1386" height="990"
+          alt="An unfolded iPhone Duo showing Finder, the Mac menu bar, Dock, and Limen toolbar." />
+        <div class="duo" hidden>
+          <div class="duo-screen">
+            <div class="mac-desktop">
+              <div class="mac-surface">
+                <div class="mac-bar">
+                  <button data-menu="mac" aria-label="Mac menu"></button>
+                  <button data-menu="apps" class="app-name">Finder</button>
+                  <button data-menu="file">File</button>
+                  <button data-menu="view">View</button>
+                  <span class="mac-time">9:41 AM</span>
+                </div>
+                <section class="mac-window" aria-label="Demo window">
+                  <div class="window-header">
+                    <div class="lights">
+                      <button data-action="close" aria-label="Close window"></button>
+                      <button data-action="minimize" aria-label="Minimize window"></button>
+                      <button data-action="maximize" aria-label="Zoom window"></button>
+                    </div>
+                    <button data-action="back" class="finder-back" aria-label="Back to Projects" hidden>‹</button>
+                    <strong class="window-title">Projects</strong>
+                  </div>
+                  <div class="window-body"></div>
+                </section>
+                <div class="mac-dock" role="group" aria-label="Mac Dock">
+                  <button data-action="finder" aria-label="Open Finder"><img src="./assets/demo/finder.png" alt="" /></button>
+                  <button data-action="notes" aria-label="Open Notes"><img src="./assets/demo/notes.png" alt="" /></button>
+                  <button data-action="preview" aria-label="Open Preview"><img src="./assets/demo/preview.png" alt="" /></button>
+                </div>
+              </div>
+              <svg class="demo-pointer" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2l15 12-7 1.2-3.3 6.5z" fill="#142c38" stroke="white" stroke-width="1.6"/></svg>
+            </div>
+            <div class="remote-hud" role="group" aria-label="Limen toolbar">
+              <button data-action="keyboard" aria-label="Keyboard" aria-pressed="false">
+                <svg aria-hidden="true"><use href="./assets/demo/icons.svg#keyboard"/></svg><span>Keyboard</span>
+              </button>
+              <button data-menu="controls" aria-label="Remote Desktop Controls" aria-expanded="false">
+                <svg aria-hidden="true"><use href="./assets/demo/icons.svg#sliders-horizontal"/></svg><span>Controls</span>
+              </button>
+              <button data-action="collapse" aria-label="Hide toolbar" aria-expanded="true">
+                <svg class="collapse-icon" aria-hidden="true"><use href="./assets/demo/icons.svg#chevron-down"/></svg><span>Hide</span>
+              </button>
+            </div>
+            <div class="demo-popover" role="group" aria-label="Remote Desktop Controls" hidden></div>
+            <div class="demo-keys" role="group" aria-label="On-screen keyboard" hidden></div>
+            <div class="demo-offline" hidden>
+              <img src="./assets/icon.png" alt="" width="44" height="44" />
+              <strong>Session disconnected</strong><button data-action="reconnect">Reconnect demo</button>
+            </div>
+          </div>
+        </div>
+        <figcaption hidden><button type="button" data-action="expand" aria-expanded="false">
+          <svg aria-hidden="true"><use href="./assets/demo/icons.svg#expand"/></svg><span>Expand demo</span>
+        </button></figcaption>
+      </figure>
     </main>
     <footer class="wrap">
       <small>© Ruckus Labs, LLC</small>
       <nav aria-label="Footer">
-        <a href="./support/">Help &amp; support</a>
-        <a href="./privacy/">Privacy policy</a>
-        <a href="./terms/">Terms of use</a>
+        <a href="./support/">Help &amp; Support</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./terms/">Terms of Use</a>
       </nav>
     </footer>
   </body>
