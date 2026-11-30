@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#002233" />
+    <title>Limen — Your Mac. From your iPhone.</title>
+    <meta
+      name="description"
+      content="Open the apps and files on your Mac from your iPhone. Limen gives you a desktop pointer and keyboard over VNC on your private network."
+    />
+    <meta property="og:title" content="Limen — Your Mac. From your iPhone." />
+    <meta
+      property="og:description"
+      content="Open the apps and files on your Mac from your iPhone. Limen gives you a desktop pointer and keyboard over VNC on your private network."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://ruckuslabs.co/limen/" />
+    <meta property="og:url" content="https://ruckuslabs.co/limen/" />
+    <meta
+      property="og:image"
+      content="https://ruckuslabs.co/limen/assets/workstation.jpg"
+    />
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="stylesheet" href="./assets/site.css" />
+  </head>
+  <body class="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap nav-inner">
+        <a class="brand" aria-label="Limen home" href="./"
+          ><span class="brand-icon" aria-hidden="true"></span
+          ><span>Limen</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="./" aria-current="page">Overview</a
+          ><a href="./support/">Help &amp; support</a>
+        </nav>
+        <a
+          class="nav-contact"
+          href="mailto:support@ruckuslabs.co?subject=Limen%20inquiry"
+          >Contact <span class="arrow" aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-layout">
+          <div class="hero-photo">
+            <img
+              src="./assets/workstation.jpg"
+              width="1400"
+              height="1050"
+              fetchpriority="high"
+              alt="An iPhone displaying a remote desktop beside a silver Mac workstation"
+            />
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow on-dark"><i></i> Remote desktop</p>
+            <h1 id="hero-title">Your Mac.<br /><em>From your iPhone.</em></h1>
+            <p class="lede">
+              Pick up where you left off on your Mac. Open a file, move a window, or finish a sentence from your iPhone over Tailscale.
+            </p>
+            <div class="actions">
+              <a
+                class="btn lime"
+                href="mailto:support@ruckuslabs.co?subject=Limen%20beta%20access"
+                >Request beta access <span aria-hidden="true">↗</span></a
+              ><a class="textlink" href="#controls"
+                >Explore controls <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="facts">
+        <dl class="wrap facts-inner">
+          <div>
+            <dt>Platforms</dt>
+            <dd>iPhone, iPad &amp; Mac</dd>
+          </div>
+          <div>
+            <dt>Connection</dt>
+            <dd>VNC over Tailscale</dd>
+          </div>
+          <div>
+            <dt>Quick access</dt>
+            <dd>Widgets &amp; Shortcuts</dd>
+          </div>
+        </dl>
+      </div>
+      <section
+        class="wrap controls"
+        id="controls"
+        aria-labelledby="controls-title"
+      >
+        <div class="section-top">
+          <p class="eyebrow"><i></i> On iPhone</p>
+          <h2 id="controls-title">Your finger is <em>the trackpad.</em></h2>
+        </div>
+        <div class="demo-layout">
+          <div class="mode-list" role="group" aria-label="Preview a control">
+            <button
+              type="button"
+              class="mode"
+              data-mode="pan"
+              aria-pressed="true"
+              aria-controls="preview"
+            >
+              <span class="mode-title"
+                >Pan the desktop<span aria-hidden="true">↗</span></span
+              ><span class="mode-copy"
+                >Slide one finger to move the screen beneath a centered
+                pointer.</span
+              ></button
+            ><button
+              type="button"
+              class="mode"
+              data-mode="select"
+              aria-pressed="false"
+              aria-controls="preview"
+            >
+              <span class="mode-title"
+                >Select with precision<span aria-hidden="true">↗</span></span
+              ><span class="mode-copy"
+                >Press, hold, and drag to select text or move an item.</span
+              ></button
+            ><button
+              type="button"
+              class="mode"
+              data-mode="type"
+              aria-pressed="false"
+              aria-controls="preview"
+            >
+              <span class="mode-title"
+                >Type where you tap<span aria-hidden="true">↗</span></span
+              ><span class="mode-copy"
+                >Tap a text field to bring up the keyboard. Tap Done to dismiss
+                it.</span
+              >
+            </button>
+          </div>
+          <div class="demo">
+            <div class="demo-bar">
+              <span class="mini-mark" aria-hidden="true"></span> Desktop preview
+            </div>
+            <div
+              id="preview"
+              class="preview"
+              data-mode="pan"
+              tabindex="0"
+              aria-label="Interactive desktop preview"
+              aria-describedby="demo-hint"
+            >
+              <div class="scenery">
+                <div class="note" hidden>
+                  <div class="paper-bar">Scratchpad</div>
+                  <div class="note-body">
+                    <span class="line-field">Field notes</span>
+                    <p class="sample-select">
+                      The trail follows the ridgeline.
+                    </p>
+                    <textarea
+                      class="sample-type"
+                      aria-label="Type a sample note"
+                      rows="2"
+                      maxlength="160"
+                      placeholder="Type a note here…"
+                      hidden
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="cursor" aria-hidden="true"></div>
+            </div>
+            <p id="demo-hint" aria-live="polite">
+              Drag the scene or use the arrow keys to pan.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="guide-strip">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow"><i></i> Getting started</p>
+            <h2>Connect to <em>your Mac.</em></h2>
+            <p>
+              Enable Screen Sharing on your Mac, join the same tailnet, and save
+              the connection in Limen.
+            </p>
+          </div>
+          <a class="btn ink" href="./support/#setup"
+            >Read the setup guide
+            <span class="arrow" aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand" aria-label="Limen home" href="./"
+            ><span class="brand-icon" aria-hidden="true"></span
+            ><span>Limen</span></a
+          >
+          <p>© 2026 Ruckus Labs, LLC</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="./support/">Help &amp; support</a
+          ><a href="./privacy/">Privacy policy</a
+          ><a href="./terms/">Terms of use</a>
+        </nav>
+      </div>
+    </footer>
+    <script defer src="./assets/demo.js"></script>
+  </body>
+</html>

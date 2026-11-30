@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#002233" />
+    <title>Help &amp; support — Limen</title>
+    <meta
+      name="description"
+      content="Connect Limen to your computer, learn the controls, and get help from Ruckus Labs."
+    />
+    <meta property="og:title" content="Help &amp; support — Limen" />
+    <meta
+      property="og:description"
+      content="Connect Limen to your computer, learn the controls, and get help from Ruckus Labs."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://ruckuslabs.co/limen/support/" />
+    <meta property="og:url" content="https://ruckuslabs.co/limen/support/" />
+    <meta
+      property="og:image"
+      content="https://ruckuslabs.co/limen/assets/workstation.jpg"
+    />
+    <link rel="icon" type="image/png" href="../assets/icon.png" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap nav-inner">
+        <a class="brand" aria-label="Limen home" href="../"
+          ><span class="brand-icon" aria-hidden="true"></span
+          ><span>Limen</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../">Overview</a
+          ><a href="../support/" aria-current="page">Help &amp; support</a>
+        </nav>
+        <a
+          class="nav-contact"
+          href="mailto:support@ruckuslabs.co?subject=Limen%20inquiry"
+          >Contact <span class="arrow" aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="doc-intro">
+        <div class="wrap">
+          <p class="eyebrow on-dark"><i></i> Limen support</p>
+          <h1>Help &amp; support</h1>
+          <p>
+            Start with a Mac on your tailnet. You’ll need its hostname or IP
+            address and permission to use Screen Sharing.
+          </p>
+        </div>
+      </div>
+      <div class="wrap doc-grid">
+        <aside>
+          <nav aria-label="On this page">
+            <div class="aside-title">On this page</div>
+            <a href="#setup">First connection</a
+            ><a href="#controls">Using Limen</a
+            ><a href="#troubleshooting">Troubleshooting</a
+            ><a href="#contact">Contact support</a>
+          </nav>
+        </aside>
+        <article>
+          <section id="setup">
+            <h2>Your first connection</h2>
+            <ol class="steps">
+              <li>
+                <h3>Enable Screen Sharing</h3>
+                <p>
+                  On the Mac you want to control, open
+                  <strong>System Settings → General → Sharing</strong>. Turn on
+                  Screen Sharing and check that your Mac user has access. For
+                  another VNC server, use its own access settings.
+                  <a
+                    href="https://support.apple.com/en-ie/guide/mac-help/mh11848/mac/1000"
+                    >Apple’s Screen Sharing guide ↗</a
+                  >
+                </p>
+              </li>
+              <li>
+                <h3>Join the same tailnet</h3>
+                <p>
+                  Connect both devices to your Tailscale network. Find the
+                  remote computer’s Tailscale IP or MagicDNS name in Tailscale.
+                  <a href="https://tailscale.com/docs/how-to/connect-to-devices"
+                    >Find your computer in Tailscale ↗</a
+                  >
+                </p>
+              </li>
+              <li>
+                <h3>Save the computer in Limen</h3>
+                <p>
+                  Enter its address and VNC port. The default is
+                  <strong>5900</strong>. Choose <strong>Mac account</strong> for
+                  a Mac username and password, or
+                  <strong>VNC password</strong> if the server has a separate
+                  screen-sharing password. Tap
+                  <strong>Save → Connect</strong> and sign in.
+                </p>
+              </li>
+            </ol>
+          </section>
+          <section id="controls">
+            <h2>Using Limen</h2>
+            <details open>
+              <summary>How do I click, drag, and type on iPhone?</summary>
+              <p>
+                Slide one finger to move the pointer and tap to click at its
+                tip. Press, hold, then drag to select text or move an item. Tap
+                with two fingers to right-click. Tapping where the remote cursor
+                indicates a text field opens the keyboard. Use the toolbar
+                keyboard button if needed, and tap <strong>Done</strong> to
+                dismiss it.
+              </p>
+            </details>
+            <details>
+              <summary>Can I use a physical keyboard and mouse?</summary>
+              <p>
+                Pair your accessories with your device. On iPhone, open
+                <strong
+                  >Settings → Accessibility → Touch → AssistiveTouch</strong
+                >, enable AssistiveTouch, and turn off
+                <strong>Perform Touch Gestures</strong>. Limen forwards the key
+                and mouse events iOS delivers. Some system shortcuts stay on the
+                iPhone.
+              </p>
+            </details>
+            <details>
+              <summary>How do I make more room for the desktop?</summary>
+              <p>
+                Drag the floating toolbar to either side and tap its chevron to
+                hide it. Tap the ellipsis to bring it back. Pinch to zoom. The
+                pointer stays centered by default on iPhone. Turn off
+                <strong>Display → Center Pointer</strong> in the session menu if
+                you prefer the screen to pan near its edges.
+              </p>
+            </details>
+            <details>
+              <summary>How do I use a widget or Shortcut?</summary>
+              <p>
+                Open Limen once, then add
+                <strong>Connect to Computer</strong> from the iOS widget
+                gallery. In Shortcuts, look for
+                <strong>Connect to Saved Computer</strong>. In builds with
+                automatic connection, turn on
+                <strong>Always Auto-Connect</strong> in that action to use a
+                saved password even when automatic connection is off in Limen.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Where are the automatic connection and app lock settings?
+              </summary>
+              <p>
+                In builds that include these features, tap the sliders on the
+                connection screen.
+                <strong>Connect automatically on open</strong> uses the password
+                saved for that computer. Under <strong>App security</strong>,
+                you can turn Face ID or Touch ID access on or off on supported
+                devices.
+              </p>
+            </details>
+          </section>
+          <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+            <details open>
+              <summary>Limen can’t reach my computer.</summary>
+              <p>
+                Make sure the remote computer is awake, its VNC service is
+                running, and both devices are online in Tailscale. Compare the
+                saved address and port with your server. If the hostname fails,
+                try the computer’s Tailscale IP. Check that your tailnet rules
+                allow the connection.
+              </p>
+            </details>
+            <details>
+              <summary>My password is rejected. How do I replace it?</summary>
+              <p>
+                Check the sign-in method. For a Mac account, enter the short
+                username and its login password. For VNC password
+                authentication, use the server’s screen-sharing password. Turn
+                off <strong>Remember password</strong> on the sign-in sheet to
+                remove the saved password for that connection, then sign in with
+                the new password.
+              </p>
+            </details>
+            <details>
+              <summary>I can see the pointer, but clicks do nothing.</summary>
+              <p>
+                Use a different viewing device if the Mac is showing its own
+                shared display in Limen. Check that the server grants control to
+                your user. On iPhone with a mouse, also check the AssistiveTouch
+                settings above.
+              </p>
+            </details>
+            <details>
+              <summary>Which devices and builds can I use?</summary>
+              <p>
+                The app targets iOS 18, iPadOS 18, and macOS 15 or later. Beta
+                access is by invitation through TestFlight. Feature availability
+                depends on the installed build.
+                <a href="https://testflight.apple.com/"
+                  >Apple’s TestFlight guide ↗</a
+                >
+              </p>
+            </details>
+          </section>
+          <section id="contact" class="contact-box">
+            <h2>Contact support</h2>
+            <p>
+              Include your Limen build, device, OS version, and the step that
+              failed. Leave passwords, private addresses, and remote screen
+              contents out of your message.
+            </p>
+            <a href="mailto:support@ruckuslabs.co?subject=Limen%20support"
+              >support@ruckuslabs.co
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand" aria-label="Limen home" href="../"
+            ><span class="brand-icon" aria-hidden="true"></span
+            ><span>Limen</span></a
+          >
+          <p>© 2026 Ruckus Labs, LLC</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="../support/">Help &amp; support</a
+          ><a href="../privacy/">Privacy policy</a
+          ><a href="../terms/">Terms of use</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
