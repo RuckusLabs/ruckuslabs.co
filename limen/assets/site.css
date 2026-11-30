@@ -80,8 +80,34 @@ a:hover {
   letter-spacing: -0.035em;
   text-decoration: none;
 }
-.brand img {
+.brand svg {
   display: block;
+}
+.brand-word {
+  line-height: 1.2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-front {
+    animation: front-screen-in 320ms ease-out both;
+  }
+  .brand-back {
+    animation: back-screen-in 360ms cubic-bezier(.2, .7, .25, 1) 320ms both;
+  }
+  .brand-word {
+    animation: wordmark-in 440ms cubic-bezier(.25, .65, .35, 1) 680ms both;
+  }
+}
+@keyframes front-screen-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes back-screen-in {
+  from { opacity: 0; transform: translate(-3px, 3px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes wordmark-in {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
 }
 a.brand:hover {
   text-decoration: none;
@@ -95,14 +121,14 @@ a.brand:hover {
 .hero {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 4vw, 4rem);
   padding-block: clamp(2.5rem, 7vh, 5rem);
 }
 .hero h1 {
   margin: 0;
-  font: 400 clamp(3.7rem, 6.4vw, 6rem) / 0.99 var(--serif);
+  font: 400 clamp(3rem, 7vw, 5.4rem) / 0.99 var(--serif);
   letter-spacing: -0.035em;
 }
 .intro p {
@@ -131,9 +157,7 @@ a.brand:hover {
   justify-self: center;
   display: block;
   height: auto;
-  width: min(100%, clamp(11.5rem, 24vh, 15rem));
-  border: 1px solid var(--ink);
-  border-radius: 1.8rem;
+  width: min(100%, 31rem);
 }
 
 footer.wrap {
@@ -181,8 +205,7 @@ footer nav span {
     margin-block: 0.9rem 1.15rem;
   }
   .session {
-    width: clamp(8rem, 19svh, 11rem);
-    border-radius: 1.15rem;
+    width: min(100%, 23rem);
   }
   footer.wrap {
     padding-block: 0.5rem 1rem;
