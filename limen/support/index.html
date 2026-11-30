@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#002233" />
-    <title>Help &amp; support — Limen</title>
+    <title>Help &amp; support | Limen</title>
     <meta
       name="description"
       content="Connect Limen to your computer, learn the controls, and get help from Ruckus Labs."
     />
-    <meta property="og:title" content="Help &amp; support — Limen" />
+    <meta property="og:title" content="Help &amp; support | Limen" />
     <meta
       property="og:description"
       content="Connect Limen to your computer, learn the controls, and get help from Ruckus Labs."
@@ -19,18 +19,23 @@
     <meta property="og:url" content="https://ruckuslabs.co/limen/support/" />
     <meta
       property="og:image"
-      content="https://ruckuslabs.co/limen/assets/workstation.jpg"
+      content="https://ruckuslabs.co/limen/assets/social-preview.jpg"
     />
     <link rel="icon" type="image/png" href="../assets/icon.png" />
-    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/document.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
       <div class="wrap nav-inner">
         <a class="brand" aria-label="Limen home" href="../"
-          ><span class="brand-icon" aria-hidden="true"></span
-          ><span>Limen</span></a
+          ><img
+            class="brand-icon"
+            src="../assets/mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          /><span>Limen</span></a
         >
         <nav aria-label="Main navigation">
           <a href="../">Overview</a
@@ -39,21 +44,20 @@
         <a
           class="nav-contact"
           href="mailto:support@ruckuslabs.co?subject=Limen%20inquiry"
-          >Contact <span class="arrow" aria-hidden="true">↗</span></a
-        >
+          >Contact
+        </a>
       </div>
     </header>
     <main id="main">
-      <div class="doc-intro">
+      <section class="doc-intro" aria-labelledby="doc-title">
         <div class="wrap">
-          <p class="eyebrow on-dark"><i></i> Limen support</p>
-          <h1>Help &amp; support</h1>
+          <h1 id="doc-title">Help &amp; support</h1>
           <p>
             Start with a Mac on your tailnet. You’ll need its hostname or IP
             address and permission to use Screen Sharing.
           </p>
         </div>
-      </div>
+      </section>
       <div class="wrap doc-grid">
         <aside>
           <nav aria-label="On this page">
@@ -77,7 +81,7 @@
                   another VNC server, use its own access settings.
                   <a
                     href="https://support.apple.com/en-ie/guide/mac-help/mh11848/mac/1000"
-                    >Apple’s Screen Sharing guide ↗</a
+                    >Apple’s Screen Sharing guide</a
                   >
                 </p>
               </li>
@@ -87,7 +91,7 @@
                   Connect both devices to your Tailscale network. Find the
                   remote computer’s Tailscale IP or MagicDNS name in Tailscale.
                   <a href="https://tailscale.com/docs/how-to/connect-to-devices"
-                    >Find your computer in Tailscale ↗</a
+                    >Find your computer in Tailscale</a
                   >
                 </p>
               </li>
@@ -204,7 +208,7 @@
                 access is by invitation through TestFlight. Feature availability
                 depends on the installed build.
                 <a href="https://testflight.apple.com/"
-                  >Apple’s TestFlight guide ↗</a
+                  >Apple’s TestFlight guide</a
                 >
               </p>
             </details>
@@ -218,8 +222,7 @@
             </p>
             <a href="mailto:support@ruckuslabs.co?subject=Limen%20support"
               >support@ruckuslabs.co
-              <span class="arrow" aria-hidden="true">↗</span></a
-            >
+            </a>
           </section>
         </article>
       </div>
@@ -228,8 +231,13 @@
       <div class="wrap footer-inner">
         <div>
           <a class="brand" aria-label="Limen home" href="../"
-            ><span class="brand-icon" aria-hidden="true"></span
-            ><span>Limen</span></a
+            ><img
+              class="brand-icon"
+              src="../assets/mark.svg"
+              width="32"
+              height="32"
+              alt=""
+            /><span>Limen</span></a
           >
           <p>© 2026 Ruckus Labs, LLC</p>
         </div>
