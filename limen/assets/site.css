@@ -229,7 +229,7 @@ footer nav span {
 .product-stage { min-width: 0; }
 .product-stage [hidden], .platforms[hidden] { display: none !important; }
 .platforms {
-  display: inline-flex; max-width: 100%; align-items: stretch; margin: 0 0 1rem;
+  display: inline-grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 100%; align-items: stretch; margin: 0 0 1rem;
   padding: .22rem; border: 1px solid var(--rule); border-radius: .9rem;
   background: #edf0e4;
 }
@@ -237,7 +237,7 @@ footer nav span {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
-.platforms label { position: relative; flex: 1; cursor: pointer; }
+.platforms label { position: relative; cursor: pointer; }
 .platforms label span {
   display: grid; justify-items: center; align-content: center; gap: .16rem;
   min-height: 48px; padding: .25rem clamp(.32rem, 1vw, .95rem);
@@ -276,5 +276,5 @@ footer nav span {
 }
 
 /* Reserve the selector and demo caption while the deferred scripts initialize. */
-.platforms[hidden] { display: inline-flex !important; visibility: hidden; }
+.platforms[hidden] { display: inline-grid !important; visibility: hidden; }
 .session:has(.session-poster:not([hidden])) { padding-bottom: 2.15rem; }
