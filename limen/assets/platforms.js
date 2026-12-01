@@ -23,6 +23,10 @@
     // Each platform can switch to its public product-page URL when released.
     link.href = platform.storeURL || "mailto:support@ruckuslabs.co?subject=" +
       encodeURIComponent("Limen for " + platform.name + " beta access");
+    const storeName = current === "mac" ? "Mac App Store" : "App Store";
+    const badge = document.querySelector(".store-badge");
+    badge.querySelector("strong").textContent = storeName;
+    badge.setAttribute("aria-label", "Coming soon on the " + storeName + " for " + platform.name);
     link.textContent = platform.storeURL ? "View on the App Store" : "Request beta access";
     link.setAttribute("aria-label", link.textContent + " for " + platform.name);
     transition?.cancel();

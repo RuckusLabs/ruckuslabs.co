@@ -25,10 +25,11 @@
     <link rel="icon" type="image/png" href="./assets/icon.png?v=5" />
     <link rel="preload" href="./assets/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="./assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./assets/site.css?v=tile" />
+    <link rel="stylesheet" href="./assets/site.css?v=studio" />
     <link rel="stylesheet" href="./assets/demo.css?v=centered" />
     <script src="./assets/demo.js" defer></script>
-    <script src="./assets/platforms.js?v=slide" defer></script>
+    <script src="./assets/platforms.js?v=studio" defer></script>
+    <script src="./assets/device-view.js?v=1" defer></script>
   </head>
   <body class="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -52,16 +53,22 @@
           <label title="Apple TV"><input type="radio" name="platform" value="tv" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M6 20h12"/></svg>Apple TV</span></label>
           <label title="Vision Pro"><input type="radio" name="platform" value="vision" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c6 0 10 1 10 6 0 4-1 8-4 8-2 0-3-1-4-3-1-2-3-2-4 0-1 2-2 3-4 3-3 0-4-4-4-8 0-5 4-6 10-6Z"/></svg>Vision Pro</span></label>
         </fieldset>
-        <a
+        <div class="store-actions">
+          <span class="store-badge" aria-label="Coming soon on the App Store for iPhone">
+            <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="m13.7 7.4 2.3 4m2.4-4.1-7 12M7.5 20h11m.4-7 6.1 10.6M9.5 23.4l.5-.9"/></g></svg>
+            <span><small>Coming soon on the</small><strong>App Store</strong></span>
+          </span>
+          <a
           class="beta"
           href="mailto:support@ruckuslabs.co?subject=Limen%20for%20iPhone%20beta%20access"
-          >Request beta access</a
-        >
+          >Request beta access</a>
+        </div>
       </div>
       <div class="product-stage">
       <figure class="session" id="session-demo" data-platform="iphone" aria-label="Interactive Limen demo on an unfolded iPhone Duo">
         <img class="session-poster" src="./assets/iphone-duo-finder.webp?v=5" width="1386" height="990"
           alt="An unfolded iPhone Duo showing Finder, the Mac menu bar, Dock, and Limen toolbar." />
+        <div class="device-view">
         <div class="duo" hidden>
           <div class="duo-screen">
             <div class="mac-desktop">
@@ -112,8 +119,11 @@
             </div>
           </div>
         </div>
+        </div>
         <figcaption hidden><button type="button" data-action="expand" aria-expanded="false">
           <svg aria-hidden="true"><use href="./assets/demo/icons.svg#expand"/></svg><span>Expand demo</span>
+        </button><button type="button" class="move-device" aria-pressed="false" title="Toggle between rotating and panning the device" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 4-3 4 3M12 2v20m-4-3 4 3 4-3M5 8l-3 4 3 4M2 12h20m-3-4 3 4-3 4"/></svg><span>Pan device</span>
         </button></figcaption>
       </figure>
 
