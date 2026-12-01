@@ -5,7 +5,7 @@
   width: 100%;
   aspect-ratio: 924 / 660;
   container-type: inline-size;
-  background: url("./demo/duo-frame.png") center / 100% 100% no-repeat;
+  background: linear-gradient(115deg,#9b9fa1,#393e42 45%,#898e92); border-radius:5.5% / 7.7%;
   isolation: isolate;
   font-family: -apple-system, BlinkMacSystemFont, "DM Sans", sans-serif;
   color: #fff;
@@ -13,35 +13,15 @@
 }
 .duo::before { content: ""; position: absolute; inset: 1%; border-radius: 5.5% / 7.7%; background: #0a1013; z-index: -1; }
 .duo-screen { container-type: inline-size; position: absolute; inset: 2.58% 1.84%; overflow: hidden; border-radius: 4.8% / 6.8%; background: black; }
-/* Insets follow the display opening in each piece of hardware artwork. */
-.session[data-platform="ipad"] .duo {
-  aspect-ratio: 3000 / 2300; background-image: url("./demo/ipad-landscape.webp");
-}
-.session[data-platform="ipad"] .duo-screen { inset: 5.13% 4.13%; border-radius: 1.7% / 2.3%; }
-.session[data-platform="mac"] .duo {
-  aspect-ratio: 1376 / 1027; background-image: url("./demo/macbook-proled.webp");
-}
-.session[data-platform="mac"] .duo-screen {
-  inset: 1.947% 1.453% 15.287% 1.453%; border-radius: 1.8% / 2.7%;
-}
-.session[data-platform="mac"] .duo-screen::after {
-  content: ""; position: absolute; top: 0.824%; left: 48.054%;
-  width: 3.892%; height: 3.176%; border-radius: 999px;
-  background: #090a0a; pointer-events: none;
-}
-.session[data-platform="tv"] .duo {
-  aspect-ratio: 1400 / 880; background-image: url("./demo/television.webp");
-}
-.session[data-platform="tv"] .duo-screen { inset: 2.16% 1.5% 11.7%; border-radius: 2px; }
-.session[data-platform="vision"] .duo {
-  aspect-ratio: 862 / 598; background-image: url("./demo/spatial-window.webp");
-  border-radius: 2%; overflow: hidden;
-}
-.session[data-platform="vision"] .duo-screen {
-  inset: 16.39% 14.27% 11.54%; border-radius: 2.2% / 3.2%;
-  box-shadow: 0 0 0 1px #ffffff48, 0 3px 16px #18191040;
-}
-.session:not([data-platform="iphone"]) .duo::before { display: none; }
+/* A lightweight illustrated frame remains interactive without WebGL. */
+.session[data-platform="ipad"] .duo { aspect-ratio: 1.43; border-radius:4%; }
+.session[data-platform="ipad"] .duo-screen { inset: 4%; border-radius: 2%; }
+.session[data-platform="mac"] .duo { aspect-ratio:1.42; border-radius:2.7% 2.7% 1% 1%; }
+.session[data-platform="mac"] .duo-screen { inset:2% 2% 14%; border-radius:1.8%; }
+.session[data-platform="tv"] .duo { aspect-ratio:1.77; border-radius:1%; }
+.session[data-platform="tv"] .duo-screen { inset:1.5%; border-radius:1%; }
+.session[data-platform="vision"] .duo { aspect-ratio:1.6; border-radius:3%; }
+.session[data-platform="vision"] .duo-screen { inset:1%; border-radius:2%; }
 .session button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .duo button { background: transparent; border: 0; padding: 0; }
 .duo button:focus-visible, .duo textarea:focus-visible { outline: 2px solid #ddff55; outline-offset: -2px; }

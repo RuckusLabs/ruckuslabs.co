@@ -1,0 +1,20 @@
+/* Dimensional hardware is drawn behind the keyboard-accessible DOM display. */
+.session .device-view.has-mesh {
+  width: 100%; aspect-ratio: 10 / 7; perspective: none; isolation: isolate;
+}
+.device-view canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.session .device-view.has-mesh .duo {
+  position:absolute; top:50%; left:50%; isolation:auto;
+  background:none; border-radius:0; overflow:visible; aspect-ratio:auto;
+  transform-origin:center; box-shadow:none;
+}
+.session .device-view.has-mesh .duo::before,
+.session .device-view.has-mesh .duo::after { display:none; }
+.session .device-view.has-mesh .duo-screen { inset:0; border-radius:var(--radius); box-shadow:none; }
+.device-view.is-dragging, .device-view.is-dragging * { cursor:grabbing !important; }
+.home.has-dot-field { position:relative; isolation:isolate; background-image:var(--gradient-03); }
+.dot-field { position:fixed; pointer-events:none; inset:0; width:100%; height:100%; z-index:-1; }
+@media (prefers-reduced-motion: reduce), (hover:none) {
+  .home.has-dot-field { background-image:radial-gradient(circle at 5.675px 5.675px, rgb(0 0 0 / 16%) .675px, transparent .9px),var(--gradient-03); }
+  .dot-field { display:none; }
+}

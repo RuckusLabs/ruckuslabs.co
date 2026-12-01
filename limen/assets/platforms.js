@@ -3,14 +3,33 @@
   const stage = document.querySelector(".product-stage");
   const demo = document.querySelector("#session-demo");
   const link = document.querySelector(".beta");
+  const storeStatus = document.querySelector(".store-status");
+  const storeLink = document.querySelector(".store-download");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const platforms = {
     iphone: {name: "iPhone", demo: "an unfolded iPhone Duo"},
     ipad: {name: "iPad", demo: "a landscape iPad Pro"},
-    mac: {name: "Mac", demo: "a MacBook Pro"},
-    tv: {name: "Apple TV", demo: "an Apple TV display"},
+    mac: {name: "Mac", badge: "mac-app-store.svg", demo: "a MacBook Pro"},
+    tv: {name: "Apple TV", badge: "apple-tv.svg", demo: "an Apple TV display"},
     vision: {name: "Vision Pro", demo: "a floating Vision Pro window"}
   };
+  function updateStore(current, platform) {
+    const store = current === "mac" ? "Mac App Store" : "App Store";
+    storeStatus.textContent = "Coming soon to the " + store;
+    storeStatus.hidden = Boolean(platform.storeURL);
+    storeLink.hidden = !platform.storeURL;
+    link.hidden = Boolean(platform.storeURL);
+    if (platform.storeURL) {
+      storeLink.href = platform.storeURL;
+      const image = storeLink.querySelector("img");
+      image.src = "./assets/badges/" + (platform.badge || "app-store.svg");
+      image.alt = current === "tv" ? "Download on Apple TV" : "Download on the " + store;
+    } else {
+      storeLink.removeAttribute("href");
+      link.href = "mailto:support@ruckuslabs.co?subject=" + encodeURIComponent("Limen for " + platform.name + " beta access");
+      link.setAttribute("aria-label", "Request beta access for " + platform.name);
+    }
+  }
   let transition;
   choices.addEventListener("change", event => {
     const current = event.target.value;
@@ -20,20 +39,14 @@
     demo.setAttribute("aria-label", "Interactive Limen demo on " + platform.demo);
     document.querySelector(".possessive").textContent = current === "mac" ? "another" : "your";
     document.querySelector(".device-word").textContent = platform.name + ".";
-    // Each platform can switch to its public product-page URL when released.
-    link.href = platform.storeURL || "mailto:support@ruckuslabs.co?subject=" +
-      encodeURIComponent("Limen for " + platform.name + " beta access");
-    const storeName = current === "mac" ? "Mac App Store" : "App Store";
-    const badge = document.querySelector(".store-badge");
-    badge.querySelector("strong").textContent = storeName;
-    badge.setAttribute("aria-label", "Coming soon on the " + storeName + " for " + platform.name);
-    link.textContent = platform.storeURL ? "View on the App Store" : "Request beta access";
-    link.setAttribute("aria-label", link.textContent + " for " + platform.name);
+    updateStore(current, platform);
     transition?.cancel();
     if (!motion.matches) transition = stage.animate(
       [{opacity: .35, transform: "translateY(4px)"}, {opacity: 1, transform: "none"}],
       {duration: 240, easing: "ease-out"}
     );
   });
+  const initial = choices.querySelector("input:checked").value;
+  updateStore(initial, platforms[initial]);
   choices.hidden = false;
 })();
