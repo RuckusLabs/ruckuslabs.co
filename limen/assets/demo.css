@@ -12,13 +12,39 @@
   color-scheme: dark;
 }
 .duo::before { content: ""; position: absolute; inset: 1%; border-radius: 5.5% / 7.7%; background: #0a1013; z-index: -1; }
-.duo-screen { position: absolute; inset: 2.58% 1.84%; overflow: hidden; border-radius: 4.8% / 6.8%; background: black; }
+.duo-screen { container-type: inline-size; position: absolute; inset: 2.58% 1.84%; overflow: hidden; border-radius: 4.8% / 6.8%; background: black; }
+/* Insets follow the display opening in each piece of hardware artwork. */
+.session[data-platform="ipad"] .duo {
+  aspect-ratio: 3000 / 2300; background-image: url("./demo/ipad-landscape.webp");
+}
+.session[data-platform="ipad"] .duo-screen { inset: 5.13% 4.13%; border-radius: 1.7% / 2.3%; }
+.session[data-platform="mac"] .duo {
+  aspect-ratio: 832 / 508; background-image: url("./demo/macbook.webp");
+}
+.session[data-platform="mac"] .duo-screen { inset: 2.95% 14.18% 21.06%; border-radius: 1% 1% 0 0; }
+.session[data-platform="mac"] .duo-screen::after {
+  content: ""; position: absolute; top: 0; left: 44%; width: 12%; height: 2.7%;
+  border-radius: 0 0 2px 2px; background: #090a0a; pointer-events: none;
+}
+.session[data-platform="tv"] .duo {
+  aspect-ratio: 1400 / 880; background-image: url("./demo/television.webp");
+}
+.session[data-platform="tv"] .duo-screen { inset: 2.16% 1.5% 11.7%; border-radius: 2px; }
+.session[data-platform="vision"] .duo {
+  aspect-ratio: 862 / 598; background-image: url("./demo/spatial-window.webp");
+  border-radius: 2%; overflow: hidden;
+}
+.session[data-platform="vision"] .duo-screen {
+  inset: 16.39% 14.27% 11.54%; border-radius: 2.2% / 3.2%;
+  box-shadow: 0 0 0 1px #ffffff48, 0 3px 16px #18191040;
+}
+.session:not([data-platform="iphone"]) .duo::before { display: none; }
 .session button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .duo button { background: transparent; border: 0; padding: 0; }
 .duo button:focus-visible, .duo textarea:focus-visible { outline: 2px solid #ddff55; outline-offset: -2px; }
 .duo button:disabled { opacity: .5; cursor: default; }
-.mac-desktop { position: absolute; inset: 5% 0; overflow: hidden; background: #18343b; }
-.mac-surface { width: 100%; height: 100%; position: relative; overflow: hidden; background: url("./ridgeline.jpg") center / cover; transform-origin: var(--pointer-x, 50%) var(--pointer-y, 50%); }
+.mac-desktop { position: absolute; inset: 0; overflow: hidden; background: #18343b; }
+.mac-surface { width: 100%; height: 100%; position: relative; overflow: hidden; background: url("./demo/golden-gate-sunset.webp") center / cover; transform-origin: var(--pointer-x, 50%) var(--pointer-y, 50%); }
 .mac-surface.zoomed { transform: scale(1.4); }
 .mac-bar, .window-header, .lights, .mac-dock, .remote-hud, .demo-keys .key-row { display: flex; align-items: center; }
 .mac-bar { height: 7.6%; min-height: 18px; padding-inline: 4.5%; gap: 1.25cqw; background: #15343fce; font-size: clamp(9px, 2.05cqw, 16px); }
@@ -161,4 +187,9 @@
 @media (max-width: 32rem) {
   .mac-window { left: 9%; width: 74%; }
   .mac-dock { left: 25%; }
+}
+
+@container (max-width: 360px) {
+  .remote-hud { bottom: auto; top: 11%; }
+  .mac-window { top: 34%; height: 45%; }
 }

@@ -19,15 +19,15 @@
     <meta property="og:url" content="https://ruckuslabs.co/limen/" />
     <meta
       property="og:image"
-      content="https://ruckuslabs.co/limen/assets/social-preview.jpg?v=3"
+      content="https://ruckuslabs.co/limen/assets/social-preview.jpg?v=4"
     />
     <link rel="icon" type="image/png" href="./assets/icon.png?v=4" />
     <link rel="preload" href="./assets/instrument-serif-regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="./assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="./assets/site.css?v=platform-icons-2" />
-    <link rel="stylesheet" href="./assets/demo.css" />
+    <link rel="stylesheet" href="./assets/site.css?v=device-frames" />
+    <link rel="stylesheet" href="./assets/demo.css?v=device-frames" />
     <script src="./assets/demo.js" defer></script>
-    <script src="./assets/platforms.js" defer></script>
+    <script src="./assets/platforms.js?v=device-frames" defer></script>
   </head>
   <body class="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -59,8 +59,8 @@
         >
       </div>
       <div class="product-stage">
-      <figure class="session" id="session-demo" aria-label="Interactive Limen demo on an unfolded iPhone Duo">
-        <img class="session-poster" src="./assets/iphone-duo-finder.webp?v=3" width="1386" height="990"
+      <figure class="session" id="session-demo" data-platform="iphone" aria-label="Interactive Limen demo on an unfolded iPhone Duo">
+        <img class="session-poster" src="./assets/iphone-duo-finder.webp?v=4" width="1386" height="990"
           alt="An unfolded iPhone Duo showing Finder, the Mac menu bar, Dock, and Limen toolbar." />
         <div class="duo" hidden>
           <div class="duo-screen">
@@ -116,10 +116,7 @@
           <svg aria-hidden="true"><use href="./assets/demo/icons.svg#expand"/></svg><span>Expand demo</span>
         </button></figcaption>
       </figure>
-      <figure class="platform-shot" hidden>
-        <img alt="" />
-        <figcaption><button type="button">Try the interactive demo</button></figcaption>
-      </figure>
+
       </div>
     </main>
     <footer class="wrap">

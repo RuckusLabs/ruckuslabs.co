@@ -248,22 +248,6 @@ footer nav span {
 .platforms input:checked + span { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px #00223324; }
 .platforms input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
 .intro .beta { display: flex; width: fit-content; }
-.platform-shot { margin: 0; text-align: center; }
-.platform-shot img { display: block; width: 100%; height: auto; border-radius: .8rem; }
-[data-platform="ipad"] .platform-shot img { border: clamp(4px, .6vw, 9px) solid #22272a; border-radius: 4% / 5.5%; }
-[data-platform="tv"] .platform-shot img { border: 3px solid #292b2a; border-radius: 5px; }
-.platform-shot figcaption { margin-top: .55rem; }
-.platform-shot button { padding: .4rem .65rem; background: none; border: 0; color: var(--muted); font: 500 .82rem var(--sans); cursor: pointer; }
-.platform-shot button:hover { text-decoration: underline; }
-.home .product-stage[data-platform]:not([data-platform="iphone"]) .duo {
-  aspect-ratio: 16/10; background: #252a2d; border-radius: 2%; box-shadow: 0 10px 30px #00223318;
-}
-.home .product-stage[data-platform]:not([data-platform="iphone"]) .duo-screen { inset: 1.4%; border-radius: 1%; }
-.home .product-stage[data-platform="mac"] .duo { border-top: 1.15rem solid #e3e5e1; }
-.home .product-stage[data-platform="mac"] .duo::after {
-  content: ""; position: absolute; top: -.76rem; left: .65rem; width: .39rem; height: .39rem;
-  border-radius: 50%; background: #ed746d; box-shadow: .65rem 0 #e8c468, 1.3rem 0 #79b78b;
-}
 @media (max-width: 49rem) {
   .product-stage { width: min(100%, 37rem); justify-self: center; }
 }
