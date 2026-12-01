@@ -15,6 +15,7 @@
   choices.addEventListener("change", event => {
     const current = event.target.value;
     const platform = platforms[current];
+    choices.style.setProperty("--active-tab", Array.from(choices.elements).indexOf(event.target));
     demo.dataset.platform = current;
     demo.setAttribute("aria-label", "Interactive Limen demo on " + platform.demo);
     document.querySelector(".possessive").textContent = current === "mac" ? "another" : "your";
