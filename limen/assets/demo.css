@@ -19,12 +19,15 @@
 }
 .session[data-platform="ipad"] .duo-screen { inset: 5.13% 4.13%; border-radius: 1.7% / 2.3%; }
 .session[data-platform="mac"] .duo {
-  aspect-ratio: 832 / 508; background-image: url("./demo/macbook.webp");
+  aspect-ratio: 1376 / 1027; background-image: url("./demo/macbook-proled.webp");
 }
-.session[data-platform="mac"] .duo-screen { inset: 2.95% 14.18% 21.06%; border-radius: 1% 1% 0 0; }
+.session[data-platform="mac"] .duo-screen {
+  inset: 1.947% 1.453% 15.287% 1.453%; border-radius: 1.8% / 2.7%;
+}
 .session[data-platform="mac"] .duo-screen::after {
-  content: ""; position: absolute; top: 0; left: 44%; width: 12%; height: 2.7%;
-  border-radius: 0 0 2px 2px; background: #090a0a; pointer-events: none;
+  content: ""; position: absolute; top: 0.824%; left: 48.054%;
+  width: 3.892%; height: 3.176%; border-radius: 999px;
+  background: #090a0a; pointer-events: none;
 }
 .session[data-platform="tv"] .duo {
   aspect-ratio: 1400 / 880; background-image: url("./demo/television.webp");
