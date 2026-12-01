@@ -116,10 +116,9 @@
       m.body(0,-51,13,882,495,4,5,glass);
       screen={x:0,y:-52,z:15.5,w:866,h:477,r:2};
       m.body(0,-29,-22,650,271,30,20,rubber);
-      m.body(0,217,-23,32,85,22,4,alloy);
-      m.body(0,261,0,253,113,9,12,graphite,{pitch:90});
-      m.body(241,252,24,116,102,28,19,rubber,{pitch:90,bevel:4});
-      m.body(244,244,75,3,3,2,1,[.8,.86,.8]);
+      for (const x of [-275,275]) m.body(x,210,-6,10,44,18,3,graphite);
+      m.body(269,231,5,106,82,24,16,rubber,{pitch:90,bevel:4});
+      m.body(270,228,47,3,3,2,1,[.8,.86,.8]);
     } else {
       pitch=-7;
       // A spatial window sits above a curved glass visor, seal and rear head band.
@@ -130,7 +129,7 @@
         return [192*Math.cos(a),178+14*Math.sin(a),-35+132*Math.sin(a)];
       };
       m.tube(strap,[8,28],[.70,.71,.70],.14);
-      m.body(0,176,39,369,122,76,56,[.25,.265,.27],{bevel:16});
+      m.body(0,174,39,340,109,76,56,[.25,.265,.27],{bevel:16});
       // Curved rectangular superellipse front with a shaped nose bridge.
       const visor=(u,v,depth)=>{
         const angle=u*Math.PI*.37;
@@ -144,7 +143,7 @@
         const a=visor(u,v,0), b=visor(u+du,v,0), c=visor(u+du,v+dv,0), d=visor(u,v+dv,0);
         const border=j===0||j===11||i===0||i===47;
         const color=border?silver:[.10,.125,.157];
-        m.triangle(a,b,c,color,.98);m.triangle(a,c,d,color,.98);
+        m.triangle(a,b,c,color,2);m.triangle(a,c,d,color,2);
         for(const [edge,e,f] of [[i===0,a,d],[i===47,b,c],[j===0,a,b],[j===11,d,c]]) if(edge){
           const back=p=>[p[0],p[1],p[2]-24];
           m.triangle(e,f,back(f),silver);m.triangle(e,back(f),back(e),silver);
@@ -154,6 +153,33 @@
     }
     return {vertices:new Float32Array(m.vertices),screen,pitch};
   }
+  // Compact web export of the silver 14-inch model used in Limen's machine picker.
+  async function loadMacBook() {
+    const response = await fetch("./assets/demo/macbook-mesh.gz");
+    if (!response.ok) throw new Error("MacBook mesh unavailable");
+    const bytes = await response.arrayBuffer();
+    const compressed = new Uint8Array(bytes)[0] === 0x1f;
+    const data = compressed ? await new Response(new Blob([bytes]).stream()
+      .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : bytes;
+    const input = new DataView(data), count = input.getUint32(0, true);
+    const vertices = new Float32Array(count * 10);
+    for (let i = 0; i < count; i++) {
+      const offset = 4 + i * 10, bits = input.getUint32(offset + 6, true), out = i * 10;
+      for (let axis = 0; axis < 3; axis++) {
+        vertices[out + axis] = input.getInt16(offset + 2 * axis, true) * .021;
+        vertices[out + 3 + axis] = ((bits >>> (axis * 5)) & 31) / 15.5 - 1;
+        vertices[out + 6 + axis] = ((bits >>> (15 + axis * 5)) & 31) / 31;
+      }
+      vertices[out + 9] = .32;
+    }
+    const start = 4 + count * 10, triangles = (data.byteLength - start) / 4;
+    const expanded = new Float32Array(triangles * 10);
+    for (let i = 0; i < triangles; i++) {
+      const offset = input.getUint32(start + 4 * i, true) * 10;
+      expanded.set(vertices.subarray(offset, offset + 10), i * 10);
+    }
+    return {vertices:expanded, pitch:-17, screen:{x:0,y:-14.2,z:-227.8,w:632.1,h:416.7,r:8,pitch:20}};
+  }
   const vertex = `
     attribute vec3 pos, normal, color;
     attribute float finish;
@@ -162,18 +188,22 @@
     uniform float focal, fit;
     varying vec3 n, pigment;
     varying float gloss;
+    varying vec2 visorUV;
     void main() {
       float cy=orientation.x, sy=orientation.y, cp=orientation.z, sp=orientation.w;
       mat3 rot=mat3(cy,sp*sy,-cp*sy,0.,cp,sp,sy,-sp*cy,cp*cy);
       vec3 q=(rot*pos)*fit;
       float w=1.-q.z/focal;
       gl_Position=vec4(2.*q.x/size.x+pan.x*w,-2.*q.y/size.y-pan.y*w,-q.z/850.,w);
+      visorUV=vec2(pos.x/384.+.5,(pos.y-104.)/130.);
       n=rot*normal; pigment=color; gloss=finish;
     }`;
   const fragment = `
     precision mediump float;
+    uniform sampler2D visor;
     varying vec3 n,pigment;
     varying float gloss;
+    varying vec2 visorUV;
     void main(){
       vec3 normal=normalize(n);
       float key=max(dot(normal,normalize(vec3(-.5,-.82,.6))),0.);
@@ -181,6 +211,10 @@
       float edge=pow(1.-abs(normal.z),3.);
       float softbox=pow(max(dot(reflect(vec3(0.,0.,-1.),normal),normalize(vec3(-.45,-.29,.85))),0.),8.);
       vec3 rgb=pigment*(.68+.40*key+.20*fill)+gloss*(softbox*.22+edge*.13);
+      if(gloss>1.5) {
+        vec4 surface=texture2D(visor,clamp(visorUV,0.,1.));
+        rgb=mix(rgb,surface.rgb,surface.a);
+      }
       gl_FragColor=vec4(rgb,1.);
     }`;
   function create(canvas) {
@@ -203,11 +237,24 @@
     }
     const uniform=name=>gl.getUniformLocation(program,name),
       orientation=uniform("orientation"), size=uniform("size"),pan=uniform("pan"),focal=uniform("focal"),fit=uniform("fit");
+    const texture=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    const visor=new Image();
+    visor.onload=()=>{
+      gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,visor);
+      canvas.dispatchEvent(new Event("materialready"));
+    };
+    visor.src="./assets/demo/vision-glass.webp";
     let count=0;
     gl.enable(gl.DEPTH_TEST);
     return {
-      select(platform){
-        const mesh=model(platform);
+      select(platform, hardware){
+        const mesh=hardware || model(platform);
         gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
         count=mesh.vertices.length/10;
         return mesh;
@@ -224,5 +271,5 @@
       }
     };
   }
-  window.LimenDeviceModels = {create};
+  window.LimenDeviceModels = {create, loadMacBook};
 })();

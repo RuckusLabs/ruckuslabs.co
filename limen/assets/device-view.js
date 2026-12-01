@@ -47,9 +47,17 @@
     paint();
   }
   function reset() { stop();yaw=0;hoverYaw=0;x=y=0;manual=false;paint();animate(); }
+  let macBook, loadingMacBook;
   function select(){
     if(renderer){
-      const m=renderer.select(figure.dataset.platform);
+      const platform=figure.dataset.platform;
+      if(platform==="mac" && !loadingMacBook && !macBook){
+        loadingMacBook=window.LimenDeviceModels.loadMacBook().then(mesh=>{
+          macBook=mesh;
+          if(figure.dataset.platform==="mac" && renderer) select();
+        }).catch(()=>{loadingMacBook=null;});
+      }
+      const m=renderer.select(platform, platform==="mac" ? macBook : null);
       display=m.screen; pitch=m.pitch;
       device.style.width=display.w/10+"%";device.style.height=display.h/7+"%";
     }
@@ -127,5 +135,6 @@
   document.addEventListener("visibilitychange",()=>document.hidden?stop():animate());
   new ResizeObserver(resize).observe(view);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)animate();else stop();}).observe(view);
+  canvas.addEventListener("materialready",paint);
   setup();
 })();
