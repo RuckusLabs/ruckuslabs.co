@@ -8,10 +8,10 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const platforms = {
     iphone: {name: "iPhone", demo: "an unfolded iPhone Duo"},
-    ipad: {name: "iPad", demo: "a landscape iPad Pro"},
+    ipad: {name: "iPad", demo: "a 13-inch M5 iPad Pro in landscape"},
     mac: {name: "Mac", badge: "mac-app-store.svg", demo: "a MacBook Pro"},
     tv: {name: "Apple TV", badge: "apple-tv.svg", demo: "an Apple TV display"},
-    vision: {name: "Vision Pro", demo: "a floating Vision Pro window"}
+    vision: {name: "Vision Pro", demo: "Apple Vision Pro with the Dual Knit Band and a floating Mac desktop"}
   };
   function updateStore(current, platform) {
     const store = current === "mac" ? "Mac App Store" : "App Store";

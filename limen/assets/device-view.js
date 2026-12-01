@@ -47,34 +47,35 @@
     paint();
   }
   function reset() { stop();yaw=0;hoverYaw=0;x=y=0;manual=false;paint();animate(); }
-  let macBook, loadingMacBook;
-  function select(){
-    if(renderer){
-      const platform=figure.dataset.platform;
-      if(platform==="mac" && !loadingMacBook && !macBook){
-        loadingMacBook=window.LimenDeviceModels.loadMacBook().then(mesh=>{
-          macBook=mesh;
-          if(figure.dataset.platform==="mac" && renderer) select();
-        }).catch(()=>{loadingMacBook=null;});
-      }
-      const m=renderer.select(platform, platform==="mac" ? macBook : null);
-      display=m.screen; pitch=m.pitch;
-      device.style.width=display.w/10+"%";device.style.height=display.h/7+"%";
-    }
-    width=view.clientWidth;
-    reset();resize();
-  }
-  function setup(){
-    try { renderer=window.LimenDeviceModels?.create(canvas); } catch { renderer=null; }
-    if(renderer){ view.prepend(canvas);view.classList.add("has-mesh"); }
-    select();
-  }
-  canvas.addEventListener("webglcontextlost",event=>{
-    event.preventDefault();stop();renderer=null;canvas.remove();view.classList.remove("has-mesh");
+  let engine, request=0;
+  function fallback(){
+    renderer=null;display=null;stop();canvas.remove();view.classList.remove("has-mesh");
     for(const key of ["transform","width","height","--radius"]) device.style.removeProperty(key);
     reset();
+  }
+  async function select(){
+    const token=++request, platform=figure.dataset.platform;
+    fallback();
+    if(!engine)return;
+    try {
+      const model=await engine.load(platform);
+      if(token!==request)return;
+      const m=engine.select(platform,model);
+      display=m.screen;pitch=m.pitch;
+      view.prepend(canvas);view.classList.add("has-mesh");
+      device.style.width=display.w/10+"%";device.style.height=display.h/7+"%";
+      renderer=engine;width=view.clientWidth;reset();resize();
+    } catch { if(token===request) fallback(); }
+  }
+  canvas.addEventListener("webglcontextlost",event=>{
+    event.preventDefault();++request;engine=null;fallback();
   });
   canvas.addEventListener("webglcontextrestored",setup);
+  async function setup(){
+    try { const module=await import("./hardware/renderer.js");engine=module.create(canvas); }
+    catch { engine=null; }
+    select();
+  }
   view.dataset.ready="";view.tabIndex=0;view.setAttribute("role","group");
   view.setAttribute("aria-label","Device preview. Drag or use left and right arrows to rotate. Select Pan device to move. Home resets the view.");
   pan.hidden=false;
@@ -135,6 +136,5 @@
   document.addEventListener("visibilitychange",()=>document.hidden?stop():animate());
   new ResizeObserver(resize).observe(view);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)animate();else stop();}).observe(view);
-  canvas.addEventListener("materialready",paint);
   setup();
 })();
