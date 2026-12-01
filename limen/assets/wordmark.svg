@@ -2,7 +2,7 @@
   <title>Limen</title>
   <style>
     @media (prefers-reduced-motion: no-preference) {
-      .pen { visibility: hidden; stroke-dasharray: 1; stroke-dashoffset: 1; animation: write var(--duration) cubic-bezier(.35,.05,.5,.96) var(--delay) forwards; }
+      .pen { visibility: hidden; stroke-dasharray: 1; stroke-dashoffset: 1; animation: write var(--duration) linear var(--delay) forwards; }
       .letter-dot { mask: url(#trace-dot); }
       .letter-Li { mask: url(#trace-Li); }
       .letter-m { mask: url(#trace-m); }
@@ -12,18 +12,18 @@
   </style>
   <defs>
     <mask id="trace-Li" maskUnits="userSpaceOnUse" x="0" y="0" width="1065" height="420" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
-      <path class="pen" pathLength="1" style="--delay:1040ms;--duration:290ms" stroke-width="100" d="M43 57 C51 120 16 214 24 308 Q26 405 76 375 T166 342"/>
-      <path class="pen" pathLength="1" style="--delay:1315ms;--duration:120ms" stroke-width="79" d="M224 142 C225 203 200 260 204 295 S207 346 207 371"/>
+      <path class="pen" pathLength="1" style="--delay:545ms;--duration:245ms" stroke-width="100" d="M43 57 C51 120 16 214 24 308 Q26 405 76 375 T166 342"/>
+      <path class="pen" pathLength="1" style="--delay:765ms;--duration:110ms" stroke-width="79" d="M224 142 C225 203 200 260 204 295 S207 346 207 371"/>
     </mask>
     <mask id="trace-dot" maskUnits="userSpaceOnUse" x="0" y="0" width="1065" height="420" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
-      <path class="pen" pathLength="1" style="--delay:1433ms;--duration:76ms" stroke-width="124" d="M211 72 Q218 52 249 29"/>
+      <path class="pen" pathLength="1" style="--delay:854ms;--duration:70ms" stroke-width="124" d="M211 72 Q218 52 249 29"/>
     </mask>
     <mask id="trace-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1065" height="420" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
-      <path class="pen" pathLength="1" style="--delay:1500ms;--duration:420ms" stroke-width="96" d="M290 120 C300 166 264 288 280 352 C302 378 337 235 353 189 C367 147 382 111 405 111 C431 112 402 273 434 307 C461 327 471 238 501 191 Q535 127 549 144 C572 166 560 242 570 314 Q575 360 595 389"/>
+      <path class="pen" pathLength="1" style="--delay:900ms;--duration:325ms" stroke-width="96" d="M290 120 C300 166 264 288 280 352 C302 378 337 235 353 189 C367 147 382 111 405 111 C431 112 402 273 434 307 C461 327 471 238 501 191 Q535 127 549 144 C572 166 560 242 570 314 Q575 360 595 389"/>
     </mask>
     <mask id="trace-en" maskUnits="userSpaceOnUse" x="0" y="0" width="1065" height="420" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
-      <path class="pen" pathLength="1" style="--delay:1915ms;--duration:230ms" stroke-width="84" d="M634 258 C659 247 689 246 713 228 C754 201 772 160 745 153 C710 137 656 183 642 227 C619 291 637 330 689 333 Q757 340 799 297"/>
-      <path class="pen" pathLength="1" style="--delay:2138ms;--duration:320ms" stroke-width="96" d="M827 119 C830 168 846 212 853 269 Q858 324 861 347 C859 280 883 207 913 170 C945 126 981 112 1000 138 C1030 181 991 313 1035 388"/>
+      <path class="pen" pathLength="1" style="--delay:1200ms;--duration:180ms" stroke-width="84" d="M634 258 C659 247 689 246 713 228 C754 201 772 160 745 153 C710 137 656 183 642 227 C619 291 637 330 689 333 Q757 340 799 297"/>
+      <path class="pen" pathLength="1" style="--delay:1355ms;--duration:250ms" stroke-width="96" d="M827 119 C830 168 846 212 853 269 Q858 324 861 347 C859 280 883 207 913 170 C945 126 981 112 1000 138 C1030 181 991 313 1035 388"/>
     </mask>
   </defs>
   <g fill="#000" fill-rule="evenodd">

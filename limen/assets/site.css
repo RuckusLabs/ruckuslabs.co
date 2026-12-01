@@ -86,18 +86,16 @@ a:hover {
 .brand-icon { display: none; }
 .brand-word { display: block; width: auto; height: 30px; }
 @media (prefers-reduced-motion: no-preference) {
-  .brand-tile { animation: tile-in 190ms ease-out both; }
-  .brand-icon { display: block; position: absolute; inset: 12%; width: 76%; height: 76%; color: #002233; animation: overlay-out 100ms ease 940ms both; }
-  .brand-tile img { animation: icon-in 100ms ease 940ms both; }
-  .brand-front { animation: screen-in 350ms cubic-bezier(.18,.7,.24,1) 215ms both; }
-  .brand-back { animation: screen-in 350ms cubic-bezier(.18,.7,.24,1) 585ms both; }
+  .brand-tile { animation: tile-in 260ms ease-out backwards; }
+  .brand-tile img { visibility: hidden; }
+  .brand-icon { display: block; position: absolute; inset: 12%; width: 76%; height: 76%; color: #002233; overflow:visible; }
+  .brand-front { animation: screen-in 420ms cubic-bezier(.2,.72,.2,1) 120ms backwards; }
+  .brand-back { animation: screen-in 480ms cubic-bezier(.2,.72,.2,1) 290ms backwards; }
 }
-@keyframes tile-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes icon-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes overlay-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tile-in { from { opacity: 0; } }
 @keyframes screen-in {
-  from { opacity: 0; transform: translate(-6px, 6px); }
-  to { opacity: 1; transform: translate(0, 0); }
+  from { opacity: 0; transform: translate(-3px, 4px); }
+  to { opacity: 1; transform: none; }
 }
 a.brand:hover {
   text-decoration: none;
