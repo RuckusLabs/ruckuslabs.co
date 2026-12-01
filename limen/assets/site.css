@@ -75,7 +75,7 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 7.5px;
   min-height: 44px;
   font: 400 2rem/1 var(--serif);
   letter-spacing: -0.035em;
