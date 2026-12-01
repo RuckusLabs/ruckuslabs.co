@@ -2,14 +2,14 @@
   font-family: "DM Sans";
   src: url("./dm-sans.ttf") format("truetype");
   font-weight: 100 1000;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
   font-family: "Instrument Serif";
   src: url("./instrument-serif-regular.ttf") format("truetype");
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
@@ -94,13 +94,13 @@ a:hover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .brand-front {
-    animation: front-screen-in 320ms ease-out both;
+    animation: front-screen-in 420ms ease-out 100ms both;
   }
   .brand-back {
-    animation: back-screen-in 360ms cubic-bezier(.2, .7, .25, 1) 320ms both;
+    animation: back-screen-in 360ms cubic-bezier(.2, .7, .25, 1) 700ms both;
   }
   .brand-word {
-    animation: wordmark-in 440ms cubic-bezier(.25, .65, .35, 1) 680ms both;
+    animation: wordmark-in 440ms cubic-bezier(.25, .65, .35, 1) 1040ms both;
   }
 }
 @keyframes front-screen-in {
@@ -225,3 +225,56 @@ footer nav span {
     width: 100%;
   }
 }
+
+.product-stage { min-width: 0; }
+.product-stage [hidden], .platforms[hidden] { display: none !important; }
+.platforms {
+  display: inline-flex; max-width: 100%; align-items: stretch; margin: 0 0 1rem;
+  padding: .22rem; border: 1px solid var(--rule); border-radius: .9rem;
+  background: #edf0e4;
+}
+.platforms legend, .platforms input {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.platforms label { position: relative; flex: 1; cursor: pointer; }
+.platforms label span {
+  display: grid; justify-items: center; align-content: center; gap: .16rem;
+  min-height: 48px; padding: .25rem clamp(.32rem, 1vw, .95rem);
+  border-radius: .65rem; white-space: nowrap; color: var(--muted); font-size: .8rem;
+}
+.platforms svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.platforms label:hover span { color: var(--ink); }
+.platforms input:checked + span { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px #00223324; }
+.platforms input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+.intro .beta { display: flex; width: fit-content; }
+.platform-shot { margin: 0; text-align: center; }
+.platform-shot img { display: block; width: 100%; height: auto; border-radius: .8rem; }
+[data-platform="ipad"] .platform-shot img { border: clamp(4px, .6vw, 9px) solid #22272a; border-radius: 4% / 5.5%; }
+[data-platform="tv"] .platform-shot img { border: 3px solid #292b2a; border-radius: 5px; }
+.platform-shot figcaption { margin-top: .55rem; }
+.platform-shot button { padding: .4rem .65rem; background: none; border: 0; color: var(--muted); font: 500 .82rem var(--sans); cursor: pointer; }
+.platform-shot button:hover { text-decoration: underline; }
+.home .product-stage[data-platform]:not([data-platform="iphone"]) .duo {
+  aspect-ratio: 16/10; background: #252a2d; border-radius: 2%; box-shadow: 0 10px 30px #00223318;
+}
+.home .product-stage[data-platform]:not([data-platform="iphone"]) .duo-screen { inset: 1.4%; border-radius: 1%; }
+.home .product-stage[data-platform="mac"] .duo { border-top: 1.15rem solid #e3e5e1; }
+.home .product-stage[data-platform="mac"] .duo::after {
+  content: ""; position: absolute; top: -.76rem; left: .65rem; width: .39rem; height: .39rem;
+  border-radius: 50%; background: #ed746d; box-shadow: .65rem 0 #e8c468, 1.3rem 0 #79b78b;
+}
+@media (max-width: 49rem) {
+  .product-stage { width: min(100%, 37rem); justify-self: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .intro h1, .intro p, .platforms, .intro .beta, .product-stage, .home footer { animation: arrive 440ms ease-out backwards; }
+  .intro h1 { animation-delay: 100ms; } .intro p { animation-delay: 180ms; }
+  .platforms { animation-delay: 240ms; } .intro .beta { animation-delay: 290ms; }
+  .product-stage { animation-delay: 200ms; } .home footer { animation-delay: 340ms; }
+}
+
+/* Reserve the selector and demo caption while the deferred scripts initialize. */
+.platforms[hidden] { display: inline-flex !important; visibility: hidden; }
+.session:has(.session-poster:not([hidden])) { padding-bottom: 2.15rem; }
