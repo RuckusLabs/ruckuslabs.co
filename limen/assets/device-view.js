@@ -70,7 +70,7 @@
   });
   canvas.addEventListener("webglcontextrestored",setup);
   async function setup(){
-    try { const module=await import("./hardware/renderer.js?v=front-facing");engine=module.create(canvas); }
+    try { const module=await import("./hardware/renderer.js?v=spatial-foreground");engine=module.create(canvas); }
     catch { engine=null; }
     select();
   }

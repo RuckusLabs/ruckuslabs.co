@@ -69,7 +69,7 @@ async function loadModel(id) {
   model.position.fromArray(spec.origin).multiplyScalar(-spec.scale);
   model.scale.setScalar(spec.scale); group.add(model);
   if(id==="vision"){
-    group.rotation.y=-Math.PI*.18;group.position.set(0,-173,0);
+    group.rotation.y=-Math.PI*.18;group.position.set(0,-124,0);
     const presentation=new T.Group();presentation.add(group);return presentation;
   }
   return group;
@@ -128,7 +128,7 @@ export function create(canvas) {
     select(id,model) {
       pivot.clear();pivot.add(model);
       const s=hardware[id];
-      if(!s.display)return {pitch:s.pitch,screen:id==="tv"?{x:0,y:-72,z:2,w:770,h:432,r:2}:{x:0,y:-120,z:-65,w:760,h:390,r:19}};
+      if(!s.display)return {pitch:s.pitch,screen:id==="tv"?{x:0,y:-72,z:2,w:770,h:432,r:2}:{x:0,y:-74,z:-65,w:760,h:390,r:19}};
       const [x,y,z,w,h,pitch,r]=s.display, [cx,cy,cz]=s.origin;
       return {pitch:s.pitch,screen:{x:(x-cx)*s.scale,y:(cy-y)*s.scale,z:(z-cz)*s.scale,w:w*s.scale,h:h*s.scale,pitch,r}};
     },
