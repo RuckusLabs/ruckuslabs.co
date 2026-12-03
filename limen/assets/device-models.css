@@ -24,5 +24,5 @@
 .session[data-platform="iphone"] { --frame:url("./hardware/iphone-frame.webp"); --display-inset:11.64% 11.633% 11.909% 11.63%; --display-radius:4.4% / 6%; }
 .session[data-platform="ipad"] { --frame:url("./hardware/ipad-frame.webp"); --display-inset:7.235% 10.1% 8.03% 10.097%; --display-radius:1.8% / 2.3%; }
 .session[data-platform="mac"] { --frame:url("./hardware/mac-frame.webp"); --display-inset:12.632% 21.068% 33.291% 21.065%; --display-radius:2%; }
-.session[data-platform="tv"] { --frame:url("./hardware/tv-frame.webp"); --display-inset:8.606% 11.201% 29.498% 11.199%; --display-radius:2px; }
-.session[data-platform="vision"] { --frame:url("./hardware/vision-frame.webp"); --display-inset:8.715% 20.402% 48.005% 20.399%; --display-radius:2.5% / 4%; }
+.session[data-platform="tv"] { --frame:url("./hardware/tv-frame.webp?v=pedestal"); --display-inset:8.5% 11.8% 29.9% 11.8%; --display-radius:2px; }
+.session[data-platform="vision"] { --frame:url("./hardware/vision-frame.webp"); --display-inset:5.8% 12% 39% 12%; --display-radius:2.5% / 4%; }

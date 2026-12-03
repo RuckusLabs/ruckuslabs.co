@@ -10,7 +10,7 @@ const hardware = {
   ipad: {scale:30, origin:[0,0,0], pitch:-4, display:[0,0,.012,26.346,19.815,0,14]},
   mac: {scale:21, origin:[0,9.49,-3.61], pitch:-17, display:[0,10.166,-14.47,30.0997,19.84,20,8]},
   vision: {scale:16, origin:[0,1.5,0], pitch:-4},
-  tv: {pitch:-3}
+  tv: {pitch:-8}
 };
 
 async function loadModel(id) {
@@ -87,17 +87,26 @@ async function television() {
   }
   const panel=slab(780,442,13,2,0x242529);
   panel.position.set(0,72,-13);group.add(panel);
+  // The pedestal, receiver, and remote share a tabletop at y = -222.
+  const stem=slab(42,72,16,4,0x343538);
+  stem.position.set(0,-182,-18);
+  const foot=slab(208,100,6,9,0x333437);
+  foot.rotation.x=-Math.PI/2;
+  foot.position.set(0,-222,4);
+  group.add(stem,foot);
   const loader=new T.TextureLoader();
-  async function product(name,w,h,depth,r,x) {
+  async function product(name,w,h,depth,r,x,z) {
     const texture=await loader.loadAsync(new URL(name+".webp",import.meta.url).href);
     texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;
     const body=slab(w,h,depth,r,name==="tv-box"?0x18191a:0xbcbec1);
     const top=new T.Mesh(new T.PlaneGeometry(w+2,h+2),
       new T.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.2,toneMapped:false}));
     top.position.z=depth+1.1;body.add(top);
-    body.position.set(x,-239,0);body.rotation.set(-.78,-.14,-.04);group.add(body);
+    body.rotation.x=-Math.PI/2;
+    body.position.set(x,-221,z);
+    group.add(body);
   }
-  await Promise.all([product("tv-box",134,134,32,23,180),product("siri-remote",34,134,8,6,286)]);
+  await Promise.all([product("tv-box",96,96,30,18,184,28),product("siri-remote",32,132,8,6,261,43)]);
   return group;
 }
 
@@ -119,7 +128,7 @@ export function create(canvas) {
     select(id,model) {
       pivot.clear();pivot.add(model);
       const s=hardware[id];
-      if(!s.display)return {pitch:s.pitch,screen:id==="tv"?{x:0,y:-72,z:2,w:770,h:432,r:2}:{x:0,y:-136,z:-65,w:604,h:310,r:16}};
+      if(!s.display)return {pitch:s.pitch,screen:id==="tv"?{x:0,y:-72,z:2,w:770,h:432,r:2}:{x:0,y:-120,z:-65,w:760,h:390,r:19}};
       const [x,y,z,w,h,pitch,r]=s.display, [cx,cy,cz]=s.origin;
       return {pitch:s.pitch,screen:{x:(x-cx)*s.scale,y:(cy-y)*s.scale,z:(z-cz)*s.scale,w:w*s.scale,h:h*s.scale,pitch,r}};
     },

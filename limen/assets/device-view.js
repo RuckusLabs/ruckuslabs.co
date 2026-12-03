@@ -1,20 +1,18 @@
 (() => {
   const view=document.querySelector(".device-view"), figure=view.closest(".session"),
-    device=view.querySelector(".duo"), screen=device.querySelector(".duo-screen"),
+    device=view.querySelector(".duo"),
     pan=document.querySelector(".move-device"), platforms=document.querySelector(".platforms");
   const canvas=document.createElement("canvas");
   canvas.setAttribute("aria-hidden","true");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)"), fine=matchMedia("(hover: hover) and (pointer: fine)");
   const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
-  let renderer=null, display, pitch=0, yaw=0, x=0, y=0, drag=null, id=0, previous=0;
+  const restingYaw=-10, maxYaw=22;
+  let renderer=null, display, pitch=0, yaw=restingYaw, x=0, y=0, drag=null, id=0, previous=0;
   let hovering=false, hoverYaw=0, manual=false, visible=true, phase=0, width=0;
 
   function paint() {
-    const reverse=Math.cos(yaw*Math.PI/180)<0;
-    device.classList.toggle("is-back",reverse);
-    screen.inert=reverse;
     if(!renderer){
-      device.style.setProperty("--yaw",clamp(yaw,28)+"deg");
+      device.style.setProperty("--yaw",yaw+"deg");
       device.style.setProperty("--pan-x",x+"%");
       device.style.setProperty("--pan-y",y+"%");
       return;
@@ -34,7 +32,7 @@
     const dt=Math.min(64,previous ? now-previous : 16);
     previous=now;
     if(!hovering) phase+=dt*.00019;
-    const goal=hovering ? hoverYaw : -10+5*Math.sin(phase);
+    const goal=hovering ? hoverYaw : restingYaw+5*Math.sin(phase);
     yaw+=(goal-yaw)*(1-Math.exp(-dt/78));
     if(Math.abs(goal-yaw)<.04) yaw=goal;
     paint();
@@ -46,7 +44,7 @@
     if(display) device.style.setProperty("--radius",Math.max(0,display.r*width/1000)+"px");
     paint();
   }
-  function reset() { stop();yaw=0;hoverYaw=0;x=y=0;manual=false;paint();animate(); }
+  function reset() { stop();yaw=restingYaw;hoverYaw=0;x=y=0;manual=false;paint();animate(); }
   let engine, request=0;
   function fallback(){
     renderer=null;display=null;stop();canvas.remove();view.classList.remove("has-mesh");
@@ -72,7 +70,7 @@
   });
   canvas.addEventListener("webglcontextrestored",setup);
   async function setup(){
-    try { const module=await import("./hardware/renderer.js");engine=module.create(canvas); }
+    try { const module=await import("./hardware/renderer.js?v=front-facing");engine=module.create(canvas); }
     catch { engine=null; }
     select();
   }
@@ -112,7 +110,7 @@
     if(Math.hypot(dx,dy)<3)return;
     manual=true;view.classList.add("is-dragging");
     if(drag.pan){x=clamp(drag.x+100*dx/view.clientWidth,8);y=clamp(drag.y+100*dy/view.clientHeight,8);}
-    else yaw=renderer?(drag.yaw+260*dx/view.clientWidth)%360:clamp(drag.yaw+100*dx/view.clientWidth,28);
+    else yaw=clamp(drag.yaw+65*dx/view.clientWidth,maxYaw);
     paint();
   });
   function end(event){if(event.pointerId!==drag?.id)return;drag=null;view.classList.remove("is-dragging");animate();}
@@ -128,7 +126,7 @@
     const h=Number(event.key==="ArrowRight")-Number(event.key==="ArrowLeft");
     if(view.dataset.mode==="pan"||event.shiftKey){
       x=clamp(x+h*2,8);y=clamp(y+Number(event.key==="ArrowDown")-Number(event.key==="ArrowUp"),8);
-    }else yaw=renderer?(yaw+h*15)%360:clamp(yaw+h*10,28);
+    }else yaw=clamp(yaw+h*5,maxYaw);
     paint();
   });
   reduced.addEventListener("change",reset);
