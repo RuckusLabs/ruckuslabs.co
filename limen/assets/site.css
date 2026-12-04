@@ -281,15 +281,13 @@ footer nav span {
 .intro .beta { padding-inline: 0; background: none; text-decoration: underline; text-decoration-color: #00223370; }
 .intro .beta:hover { text-decoration-color: currentColor; }
 .device-view { position: relative; perspective: 1000px; margin: 0 auto; width: 91%; }
-.device-view .duo { transform: translate(var(--pan-x, 0%), var(--pan-y, 0%)) rotateY(var(--yaw, 0deg)); }
+.device-view .duo { transform: rotateY(var(--yaw, 0deg)); }
 .device-view[data-ready] { cursor: grab; }
 .device-view.is-dragging { cursor: grabbing; user-select: none; }
 .device-view[data-ready] .mac-desktop { touch-action: pan-y; }
-.device-view[data-mode="pan"] .mac-desktop, .device-view[data-mode="pan"] { touch-action: none; }
 .device-view:focus-visible { outline-offset: 5px; border-radius: 10px; }
 .session figcaption { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
 .session figcaption button { min-height: 44px; }
-.session .move-device[aria-pressed="true"] { background: #00223313; border-radius: .5rem; }
 
 .duo.is-back .duo-screen { visibility: hidden; }
 .duo.is-back::after { content: ""; position: absolute; inset: 1%; border-radius: 5% / 7%; background: linear-gradient(112deg, #81878a, #b8bfc0 45%, #72787b); box-shadow: inset 0 0 0 1px #555c60; }

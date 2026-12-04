@@ -1,28 +1,26 @@
 (() => {
   const view=document.querySelector(".device-view"), figure=view.closest(".session"),
     device=view.querySelector(".duo"),
-    pan=document.querySelector(".move-device"), platforms=document.querySelector(".platforms");
+    platforms=document.querySelector(".platforms");
   const canvas=document.createElement("canvas");
   canvas.setAttribute("aria-hidden","true");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)"), fine=matchMedia("(hover: hover) and (pointer: fine)");
   const clamp=(v,limit)=>Math.max(-limit,Math.min(limit,v));
   const restingYaw=-10, maxYaw=22;
-  let renderer=null, display, pitch=0, yaw=restingYaw, x=0, y=0, drag=null, id=0, previous=0;
+  let renderer=null, display, pitch=0, yaw=restingYaw, drag=null, id=0, previous=0;
   let hovering=false, hoverYaw=0, manual=false, visible=true, phase=0, width=0;
 
   function paint() {
     if(!renderer){
       device.style.setProperty("--yaw",yaw+"deg");
-      device.style.setProperty("--pan-x",x+"%");
-      device.style.setProperty("--pan-y",y+"%");
       return;
     }
     const k=width/1000, d=display;
     const fit=1-.16*Math.abs(Math.sin(yaw*Math.PI/180));
-    device.style.transform="translate(-50%,-50%) translate("+x*width/100+"px,"+y*width*.7/100+"px) "+
+    device.style.transform="translate(-50%,-50%) "+
       "perspective("+2200*k+"px) scale3d("+fit+","+fit+","+fit+") rotateX("+pitch+"deg) rotateY("+yaw+"deg) "+
       "translate3d("+d.x*k+"px,"+d.y*k+"px,"+d.z*k+"px) rotateX("+(d.pitch||0)+"deg)";
-    renderer.draw(yaw,pitch,x,y,fit);
+    renderer.draw(yaw,pitch,0,0,fit);
   }
 
   function stop(){ cancelAnimationFrame(id); id=0; previous=0; }
@@ -44,7 +42,7 @@
     if(display) device.style.setProperty("--radius",Math.max(0,display.r*width/1000)+"px");
     paint();
   }
-  function reset() { stop();yaw=restingYaw;hoverYaw=0;x=y=0;manual=false;paint();animate(); }
+  function reset() { stop();yaw=restingYaw;hoverYaw=0;manual=false;paint();animate(); }
   let engine, request=0;
   function fallback(){
     renderer=null;display=null;stop();canvas.remove();view.classList.remove("has-mesh");
@@ -75,17 +73,11 @@
     select();
   }
   view.dataset.ready="";view.tabIndex=0;view.setAttribute("role","group");
-  view.setAttribute("aria-label","Device preview. Drag or use left and right arrows to rotate. Select Pan device to move. Home resets the view.");
-  pan.hidden=false;
-  pan.addEventListener("click",()=>{
-    const enabled=pan.getAttribute("aria-pressed")!=="true";
-    pan.setAttribute("aria-pressed",String(enabled));view.dataset.mode=enabled?"pan":"rotate";
-  });
+  view.setAttribute("aria-label","Device preview. Drag or use left and right arrows to rotate. Home resets the view.");
   const control="button,input,textarea,.mac-window,.remote-hud,.demo-popover,.demo-keys,.demo-offline,.mac-dock,.mac-bar";
   view.addEventListener("pointerdown",event=>{
     if(event.button!==0||!event.isPrimary||event.target.closest(control))return;
-    stop();drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,yaw,x,y,
-      pan:event.shiftKey||view.dataset.mode==="pan"};
+    stop();drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,yaw};
     view.setPointerCapture(event.pointerId);
   });
   view.addEventListener("pointerenter",event=>{
@@ -109,8 +101,7 @@
     const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
     if(Math.hypot(dx,dy)<3)return;
     manual=true;view.classList.add("is-dragging");
-    if(drag.pan){x=clamp(drag.x+100*dx/view.clientWidth,8);y=clamp(drag.y+100*dy/view.clientHeight,8);}
-    else yaw=clamp(drag.yaw+65*dx/view.clientWidth,maxYaw);
+    yaw=clamp(drag.yaw+65*dx/view.clientWidth,maxYaw);
     paint();
   });
   function end(event){if(event.pointerId!==drag?.id)return;drag=null;view.classList.remove("is-dragging");animate();}
@@ -119,14 +110,12 @@
   view.addEventListener("focusin",()=>{ if(!manual){hovering=true;hoverYaw=0;animate();} });
   view.addEventListener("focusout",event=>{ if(!view.contains(event.relatedTarget)){hovering=view.matches(":hover");animate();} });
   view.addEventListener("keydown",event=>{
-    if(event.target!==view||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(event.key))return;
+    if(event.target!==view||!["ArrowLeft","ArrowRight","Home"].includes(event.key))return;
     event.preventDefault();
     if(event.key==="Home"){reset();return;}
     stop();manual=true;
     const h=Number(event.key==="ArrowRight")-Number(event.key==="ArrowLeft");
-    if(view.dataset.mode==="pan"||event.shiftKey){
-      x=clamp(x+h*2,8);y=clamp(y+Number(event.key==="ArrowDown")-Number(event.key==="ArrowUp"),8);
-    }else yaw=clamp(yaw+h*5,maxYaw);
+    yaw=clamp(yaw+h*5,maxYaw);
     paint();
   });
   reduced.addEventListener("change",reset);
