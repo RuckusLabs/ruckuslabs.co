@@ -6,7 +6,7 @@ import { RoomEnvironment } from "./lib/RoomEnvironment.js";
 // The TV and Siri Remote use product artwork from /shop/buy-tv/apple-tv-4k.
 // Display rectangles are measured in the coordinates of each source mesh.
 const hardware = {
-  iphone: {scale:48, origin:[0,5.9,0], pitch:-3, display:[0,5.897,.251,15.7987,11.1035,0,24]},
+  iphone: {scale:48, origin:[0,5.9,0], pitch:-3, display:[0,5.897,.251,15.7987,11.1035,0,55]},
   ipad: {scale:30, origin:[0,0,0], pitch:-4, display:[0,0,.012,26.346,19.815,0,14]},
   mac: {scale:21, origin:[0,9.49,-3.61], pitch:-17, display:[0,10.166,-14.47,30.0997,19.84,20,8]},
   vision: {scale:16, origin:[0,1.5,0], pitch:-4},

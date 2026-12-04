@@ -105,6 +105,9 @@ a.brand:hover {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+}
+.limen-background {
+  min-height: 100svh;
   background-color: #ddff55;
   background-image: radial-gradient(circle at 5.675px 5.675px, rgb(0 0 0 / 16%) .675px, transparent .9px), var(--gradient-03);
   background-size: 11px 11px, 100% 100%;
@@ -294,3 +297,13 @@ footer nav span {
 .session[data-platform="mac"] .duo.is-back::after { inset: 0 0 14%; border-radius: 2.9% 2.9% .6% .6%; }
 .session[data-platform="tv"] .duo.is-back::after { inset: 1% 1% 11%; border-radius: .5%; background: linear-gradient(110deg,#44494a,#15191a); }
 .session[data-platform="vision"] .duo.is-back::after { inset: 0; border-radius: 2%; background: linear-gradient(110deg,#929697,#c2c6c6); }
+
+.limen-background.has-dot-field { position:relative; isolation:isolate; background-image:var(--gradient-03); background-size:100% 100%; background-repeat:no-repeat; }
+.dot-field { position:fixed; pointer-events:none; inset:0; width:100%; height:100%; z-index:-1; }
+@media (prefers-reduced-motion: reduce), (hover:none) {
+  .limen-background.has-dot-field { background-size:11px 11px,100% 100%; background-repeat:repeat,no-repeat; background-image:radial-gradient(circle at 5.675px 5.675px, rgb(0 0 0 / 16%) .675px, transparent .9px),var(--gradient-03); }
+  .dot-field { display:none; }
+}
+
+
+html:has(.home) { overflow-x: clip; overscroll-behavior-x: none; }

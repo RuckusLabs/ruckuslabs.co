@@ -12,16 +12,9 @@
 .session .device-view.has-mesh .duo::after { display:none; }
 .session .device-view.has-mesh .duo-screen { inset:0; border-radius:var(--radius); box-shadow:none; }
 .device-view.is-dragging, .device-view.is-dragging * { cursor:grabbing !important; }
-.home.has-dot-field { position:relative; isolation:isolate; background-image:var(--gradient-03); background-size:100% 100%; background-repeat:no-repeat; }
-.dot-field { position:fixed; pointer-events:none; inset:0; width:100%; height:100%; z-index:-1; }
-@media (prefers-reduced-motion: reduce), (hover:none) {
-  .home.has-dot-field { background-size:11px 11px,100% 100%; background-repeat:repeat,no-repeat; background-image:radial-gradient(circle at 5.675px 5.675px, rgb(0 0 0 / 16%) .675px, transparent .9px),var(--gradient-03); }
-  .dot-field { display:none; }
-}
-
 .session[data-platform="mac"] .has-mesh .duo-screen::after { display:none; }
 .session[data-platform="vision"] .has-mesh .duo-screen { box-shadow:0 0 0 1px #ffffff88,0 5px 16px #16222726; }
-.session[data-platform="iphone"] { --frame:url("./hardware/iphone-frame.webp"); --display-inset:11.64% 11.633% 11.909% 11.63%; --display-radius:4.4% / 6%; }
+.session[data-platform="iphone"] { --frame:url("./hardware/iphone-frame.webp"); --display-inset:11.64% 11.633% 11.909% 11.63%; --display-radius:7.24% / 10.30%; }
 .session[data-platform="ipad"] { --frame:url("./hardware/ipad-frame.webp"); --display-inset:7.235% 10.1% 8.03% 10.097%; --display-radius:1.8% / 2.3%; }
 .session[data-platform="mac"] { --frame:url("./hardware/mac-frame.webp"); --display-inset:12.632% 21.068% 33.291% 21.065%; --display-radius:2%; }
 .session[data-platform="tv"] { --frame:url("./hardware/tv-frame.webp?v=pedestal"); --display-inset:8.5% 11.8% 29.9% 11.8%; --display-radius:2px; }
@@ -39,3 +32,6 @@
   transform: translateY(-6%);
   pointer-events: none;
 }
+
+.device-view { touch-action: pan-y pinch-zoom; }
+.product-stage { overflow-x: clip; }

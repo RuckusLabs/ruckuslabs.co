@@ -52,25 +52,25 @@
     reset();
   }
   async function select(){
-    const token=++request, platform=figure.dataset.platform;
-    fallback();
-    if(!engine)return;
+    const token=++request, platform=platforms.querySelector("input:checked").value;
+    if(!engine){figure.dataset.platform=platform;fallback();return;}
     try {
       const model=await engine.load(platform);
       if(token!==request)return;
+      figure.dataset.platform=platform;
       const m=engine.select(platform,model);
       display=m.screen;pitch=m.pitch;
       view.prepend(canvas);view.classList.add("has-mesh");
       device.style.width=display.w/10+"%";device.style.height=display.h/7+"%";
       renderer=engine;width=view.clientWidth;reset();resize();
-    } catch { if(token===request) fallback(); }
+    } catch { if(token===request){figure.dataset.platform=platform;fallback();} }
   }
   canvas.addEventListener("webglcontextlost",event=>{
     event.preventDefault();++request;engine=null;fallback();
   });
   canvas.addEventListener("webglcontextrestored",setup);
   async function setup(){
-    try { const module=await import("./hardware/renderer.js?v=spatial-foreground");engine=module.create(canvas); }
+    try { const module=await import("./hardware/renderer.js?v=duo-aperture");engine=module.create(canvas); }
     catch { engine=null; }
     select();
   }
@@ -130,6 +130,11 @@
     paint();
   });
   reduced.addEventListener("change",reset);
+  function prepareDevice(event){
+    const choice=event.target.closest("label")?.querySelector("input");
+    if(engine && choice && !choice.checked) engine.load(choice.value).catch(()=>{});
+  }
+  for(const event of ["pointerover","focusin","pointerdown"]) platforms.addEventListener(event,prepareDevice);
   platforms.addEventListener("change",select);
   document.addEventListener("visibilitychange",()=>document.hidden?stop():animate());
   new ResizeObserver(resize).observe(view);
