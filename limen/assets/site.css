@@ -119,9 +119,9 @@ a.brand:hover {
 .hero {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
   align-items: center;
-  gap: clamp(1rem, 4vw, 4rem);
+  gap: clamp(1rem, 2.25vw, 2.5rem);
   padding-block: clamp(2.5rem, 7vh, 5rem);
 }
 .intro { container-type: inline-size; }
@@ -189,7 +189,11 @@ footer nav span {
   text-decoration: none;
 }
 
-@media (max-width: 49rem) {
+@media (min-width: 54.001rem) {
+  .home .hero { width: min(88rem, calc(100% - 2 * clamp(1.25rem, 3vw, 4rem))); }
+}
+
+@media (max-width: 54rem) {
   .mast {
     padding-block: 0.85rem;
   }
@@ -204,9 +208,6 @@ footer nav span {
   }
   .intro p {
     margin-block: 0.9rem 1.15rem;
-  }
-  .session {
-    width: min(100%, 37rem);
   }
   footer.wrap {
     padding-block: 0.5rem 1rem;
@@ -256,8 +257,8 @@ footer nav span {
 .platforms input:checked + span { color: var(--ink); }
 .platforms input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
 .intro .beta { display: flex; width: fit-content; }
-@media (max-width: 49rem) {
-  .product-stage { width: min(100%, 37rem); justify-self: center; }
+@media (max-width: 54rem) {
+  .product-stage { width: min(calc(100vw - .75rem), 49rem); justify-self: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

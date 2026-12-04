@@ -15,6 +15,23 @@
 .session[data-platform="mac"] .has-mesh .duo-screen::after { display:none; }
 .session[data-platform="vision"] .has-mesh .duo-screen { box-shadow:0 0 0 1px #ffffff88,0 5px 16px #16222726; }
 .session[data-platform="iphone"] { --frame:url("./hardware/iphone-frame.webp"); --display-inset:11.64% 11.633% 11.909% 11.63%; --display-radius:7.24% / 10.30%; }
+/* Follow the inner display perimeter of the Duo mesh at every preview size. */
+.session[data-platform="iphone"] .device-view .duo-screen {
+  border-radius: 0;
+  clip-path: polygon(
+    90.79% 0.00%, 6.78% 0.01%, 5.44% 0.09%, 4.21% 0.37%,
+    3.10% 0.93%, 2.10% 1.81%, 1.27% 2.98%, 0.83% 3.91%,
+    0.50% 4.91%, 0.11% 7.14%, 0.01% 9.64%, 0.01% 90.36%,
+    0.07% 92.26%, 0.26% 94.01%, 0.65% 95.60%, 1.27% 97.01%,
+    2.10% 98.19%, 2.74% 98.81%, 3.46% 99.29%, 5.02% 99.84%,
+    7.24% 100.00%, 93.22% 99.99%, 94.56% 99.91%, 95.79% 99.63%,
+    96.90% 99.07%, 97.90% 98.19%, 98.73% 97.01%, 99.17% 96.09%,
+    99.50% 95.09%, 99.82% 93.45%, 99.98% 91.01%, 100.00% 11.38%,
+    99.93% 7.74%, 99.63% 5.44%, 99.17% 3.91%, 98.47% 2.56%,
+    97.90% 1.81%, 97.26% 1.19%, 96.17% 0.52%, 94.98% 0.16%,
+    93.68% 0.02%
+  );
+}
 .session[data-platform="ipad"] { --frame:url("./hardware/ipad-frame.webp"); --display-inset:7.235% 10.1% 8.03% 10.097%; --display-radius:1.8% / 2.3%; }
 .session[data-platform="mac"] { --frame:url("./hardware/mac-frame.webp"); --display-inset:12.632% 21.068% 33.291% 21.065%; --display-radius:2%; }
 .session[data-platform="tv"] { --frame:url("./hardware/tv-frame.webp?v=pedestal"); --display-inset:8.5% 11.8% 29.9% 11.8%; --display-radius:2px; }
