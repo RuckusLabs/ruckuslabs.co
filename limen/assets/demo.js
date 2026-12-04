@@ -54,9 +54,19 @@
     body.replaceChildren();
     find(".app-name").textContent = app;
     find(".finder-back").hidden = app !== "Finder" || state.folder === "Projects";
+    const finder = app === "Finder";
+    for (const selector of [".finder-sidebar", ".finder-status", ".finder-view"]) find(selector).hidden = !finder;
+    for (const place of win.querySelectorAll("[data-location]")) {
+      place.setAttribute("aria-current", place.dataset.location === state.folder ? "page" : "false");
+    }
     let title;
     if (app === "Finder") {
       title = state.folder;
+      const count = library[state.folder].length;
+      find(".finder-status").textContent = count + (count === 1 ? " item" : " items");
+      const nextView = state.list ? "layout-grid" : "list";
+      find(".finder-view use").setAttribute("href", iconPath + nextView);
+      find(".finder-view").setAttribute("aria-label", state.list ? "Show as icons" : "Show as list");
       const files = document.createElement("div");
       files.className = state.list ? "finder-grid as-list" : "finder-grid";
       for (const name of library[state.folder]) {
@@ -462,6 +472,14 @@
   }).observe(screen);
   demo.addEventListener("focusout", event => {
     if (trigger && event.relatedTarget && event.relatedTarget !== trigger && !menu.contains(event.relatedTarget)) dismissMenu();
+  });
+  for (const place of win.querySelectorAll("[data-location]")) place.prepend(icon("folder"));
+  document.querySelector(".platforms").addEventListener("change", event => {
+    dismissMenu();
+    if (event.target.value === "mac") {
+      setKeyboard(false);
+      toggleCollapse(false);
+    }
   });
   desktop.classList.add("draw-pointer");
   showWindow("Finder");

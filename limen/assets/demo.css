@@ -20,44 +20,55 @@
 .mac-surface { width: 100%; height: 100%; position: relative; overflow: hidden; background: url("./demo/golden-gate-sunset.webp") center / cover; transform-origin: var(--pointer-x, 50%) var(--pointer-y, 50%); }
 .mac-surface.zoomed { transform: scale(1.4); }
 .mac-bar, .window-header, .lights, .mac-dock, .remote-hud, .demo-keys .key-row { display: flex; align-items: center; }
-.mac-bar { height: 6%; min-height: 15px; padding-inline: 4.5%; gap: 1.25cqw; background: #15343fce; font-size: clamp(8px, 1.6cqw, 14px); }
-.mac-bar button { height: 100%; padding-inline: .4cqw; }
+/* Desktop chrome scales with the remote display, including on the narrow outer screen. */
+.mac-bar { height: 3.5cqw; max-height: 7%; padding-inline: 1.6cqw; gap: .9cqw; background: #19262f85; backdrop-filter: blur(8px); font: 500 1.42cqw/1 -apple-system,BlinkMacSystemFont,sans-serif; }
+.mac-bar button { height: 100%; padding-inline: .32cqw; }
 .mac-bar button:hover, .mac-bar button[aria-expanded="true"] { background: #ffffff24; }
-.mac-bar button:first-child { font: bold 1.27em -apple-system, sans-serif; }
-.mac-bar .app-name { font-weight: 650; }
-.mac-time { margin-left: auto; white-space: nowrap; font-size: .92em; }
-.mac-window { position: absolute; left: 23%; top: 29%; width: 54%; height: 42%; overflow: hidden; border-radius: 2cqw; background: #292824; box-shadow: 0 2cqw 5cqw #041a2470, inset 0 0 0 1px #ffffff19; display: flex; flex-direction: column; }
-.mac-window.maximized { left: 2% !important; top: 8.5% !important; width: 96%; height: 76%; }
-.window-header { padding: .65cqw 1.4cqw; min-height: 4.3cqw; gap: 1.45cqw; cursor: grab; touch-action: none; user-select: none; }
-.window-header:active { cursor: grabbing; }
-.lights { gap: .6cqw; }
-.lights button { width: 2cqw; height: 2.8cqw; padding: 0; position: relative; }
-.lights button::after { content: ""; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); width: 1.2cqw; height: 1.2cqw; border-radius: 100%; background: #ff6058; }
-.lights button:nth-child(2)::after { background: #ffbf3b; }
-.lights button:nth-child(3)::after { background: #28c847; }
-.window-title { font-size: clamp(8px,1.58cqw,15px); line-height: 1.1; color: #f0f0ed; }
-.window-header .finder-back { font-size: 1.3rem; line-height: .9; }
-.window-body { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; }
-.finder-grid { display: flex; gap: 1.2cqw; padding: 1.6cqw 1.2cqw .8cqw; }
-.finder-grid button { display: flex; flex-direction: column; align-items: center; gap: 1.1cqw; padding: .5cqw; width: 12.6cqw; border-radius: 1cqw; font-size: clamp(7px,1.5cqw,13px); }
-.finder-grid button:hover, .finder-grid button:focus-visible { background: #ffffff1a; }
-.folder-icon { position: relative; width: 7.1cqw; height: 4.6cqw; margin-top: .8cqw; border-radius: .5cqw; background: linear-gradient(#6fd9fc,#36aee0); box-shadow: inset 0 1px 0 #a9e8ff; }
-.folder-icon::before { content: ""; position: absolute; left: 0; top: -.65cqw; width: 44%; height: 1.1cqw; background: #5fc8ef; border-radius: .55cqw .9cqw 0 0; }
-.finder-grid svg { width: 7cqw; height: 7cqw; color: #e7ede8; }
-.finder-grid.as-list { flex-direction: column; padding: .5cqw 1.4cqw; gap: 0; }
-.finder-grid.as-list button { flex-direction: row; padding: .9cqw; width: 100%; }
-.as-list .folder-icon { width: 3.4cqw; height: 2.4cqw; margin: .5cqw; }
-.as-list svg { width: 3.3cqw; height: 3.3cqw; }
+.mac-bar button:first-child svg { width: 1.35cqw; height: 1.6cqw; }
+.mac-bar .app-name { font-weight: 680; }
+.mac-status { width: 4.4cqw; height: 1.6cqw; margin-left: auto; }
+.mac-time { white-space: nowrap; }
+.mac-window { position: absolute; left: 15%; top: 20%; width: 70%; height: 56%; display:flex; flex-direction:column; overflow:hidden; border-radius:1.5cqw; background:#252627; border:1px solid #ffffff4d; box-shadow:0 1.6cqw 3.2cqw #07121e65; font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+.mac-window.maximized { left:1% !important; top:7% !important; width:98%; height:80%; }
+.window-header { flex:none; height:4.5cqw; padding-inline:1.1cqw; gap:.85cqw; background:#343536; box-shadow:inset 0 -1px #0003; cursor:grab; touch-action:none; user-select:none; }
+.window-header:active { cursor:grabbing; }
+.lights { gap:.25cqw; }
+.lights button { width:1.65cqw; height:2.6cqw; display:grid; place-items:center; }
+.lights button::after { content:""; width:1.05cqw; aspect-ratio:1; border-radius:50%; background:#ff6058; }
+.lights button:nth-child(2)::after { background:#ffbf3b; }
+.lights button:nth-child(3)::after { background:#28c847; }
+.window-title { font-size:1.65cqw; font-weight:620; }
+.window-header .finder-back { font-size:2.4cqw; line-height:1; }
+.finder-view { margin-left:auto; display:grid; place-items:center; width:3.4cqw; height:3cqw; }
+.finder-view svg { width:1.7cqw; height:1.7cqw; }
+.window-content { display:flex; flex:1; min-height:0; }
+.finder-sidebar { flex:0 0 25%; display:flex; flex-direction:column; gap:.2cqw; padding:1.15cqw .65cqw; background:#343536; border-right:1px solid #0004; overflow:auto; }
+.finder-sidebar small { padding:0 .65cqw .45cqw; color:#b5b8bc; font-size:1.08cqw; font-weight:600; }
+.finder-sidebar button { display:flex; align-items:center; text-align:left; gap:.65cqw; padding:.48cqw .65cqw; border-radius:.5cqw; font-size:1.35cqw; }
+.finder-sidebar svg { flex:none; width:1.55cqw; height:1.55cqw; color:#83c7f3; }
+.finder-sidebar button:hover,.finder-view:hover { background:#ffffff12; }
+.finder-sidebar [aria-current="page"] { background:#ffffff21; }
+.window-body { min-width:0; min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; }
+.finder-status { flex:none; text-align:center; padding:.42cqw; border-top:1px solid #ffffff13; color:#b6b7b9; font-size:1.05cqw; }
+.finder-grid { display:flex; flex-wrap:wrap; gap:.85cqw; padding:2.1cqw 1.4cqw; }
+.finder-grid button { display:flex; flex-direction:column; align-items:center; gap:.8cqw; padding:.6cqw; width:11.3cqw; border-radius:.65cqw; font-size:1.35cqw; }
+.finder-grid button:hover,.finder-grid button:focus-visible { background:#ffffff1a; }
+.folder-icon { position:relative; width:5.1cqw; height:3.3cqw; margin-top:.6cqw; border-radius:.44cqw; background:linear-gradient(#82dcff,#399cda); box-shadow:inset 0 1px #c7f1ff,0 .2cqw .4cqw #0004; }
+.folder-icon::before { content:""; position:absolute; top:-.55cqw; left:0; width:42%; height:.65cqw; border-radius:.4cqw .6cqw 0 0; background:#6ac6f3; }
+.finder-grid svg { width:4.2cqw; height:3.8cqw; }
+.finder-grid.as-list { flex-direction:column; padding:.6cqw; gap:0; }
+.finder-grid.as-list button { width:100%; flex-direction:row; padding:.7cqw; }
+.as-list .folder-icon,.as-list svg { width:1.9cqw; height:1.45cqw; }
 .demo-note { width: 100%; height: 100%; resize: none; border: 0; outline: 0; background: #302f29; color: #fbfaf4; font: 450 clamp(12px,2.2cqw,19px)/1.5 -apple-system,sans-serif; padding: 1.5cqw 2cqw; }
 .demo-photo { width: 100%; height: 100%; display: block; object-fit: contain; }
-.mac-dock { position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%); padding: .55cqw .8cqw; gap: .6cqw; border-radius: 1.9cqw; }
 .mac-dock, .remote-hud, .demo-popover, .demo-keys { background: #193a43eb; border: 1px solid #ffffff40; box-shadow: 0 .5cqw 1.8cqw #00151c38; }
 @supports (backdrop-filter: blur(12px)) {
   .mac-dock, .remote-hud, .demo-popover, .demo-keys { background: #14343ad9; backdrop-filter: blur(16px); }
 }
-.mac-dock button { display: grid; place-items: center; border-radius: 18%; }
-.mac-dock button:hover { background: #ffffff22; }
-.mac-dock img { display: block; width: 4.1cqw; height: 4.1cqw; min-width: 16px; min-height: 16px; }
+.mac-dock { position:absolute; bottom:1.8%; left:50%; transform:translateX(-50%); padding:.54cqw .75cqw .8cqw; gap:.55cqw; border-radius:1.45cqw; background:#c3c8cc4d; border-color:#ffffff5c; }
+.mac-dock button { position:relative; display:grid; place-items:center; border-radius:22%; }
+.mac-dock button:hover { transform:translateY(-.3cqw); }
+.mac-dock img { width:3.8cqw; height:3.8cqw; display:block; }
 .demo-pointer { position: absolute; width: clamp(10px,2.1cqw,20px); height: auto; top: var(--pointer-y,56%); left: var(--pointer-x,50%); pointer-events: none; }
 @media (pointer: fine) {
   .mac-desktop.draw-pointer:hover, .mac-desktop.draw-pointer:hover * { cursor: none; }
@@ -161,3 +172,17 @@
   .remote-hud { bottom: auto; top: 11%; }
 
 }
+
+/* The Mac client uses a draggable grip and a single session-controls button. */
+.session[data-platform="mac"] .remote-hud {
+  --cell: clamp(16px,3.9cqw,40px);
+  top:auto; bottom:3%; right:1.4%;
+  width:calc(var(--cell) * 1.6); height:var(--cell);
+  grid-template-columns:.6fr 1fr;
+}
+.session[data-platform="mac"] .remote-hud::before {
+  content:""; justify-self:center; width:calc(var(--cell) * .22); height:calc(var(--cell) * .36);
+  background:radial-gradient(circle,#e6e9eacc 32%,transparent 39%) 0 0 / 50% 33.333%;
+}
+.session[data-platform="mac"] .remote-hud [data-action] { display:none; }
+.session[data-platform="mac"] .remote-hud button[data-menu] { visibility:visible; opacity:1; }

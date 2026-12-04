@@ -31,8 +31,8 @@
     <link rel="preload" as="image" href="./assets/hardware/tv-frame.webp?v=pedestal" />
     <link rel="preload" as="image" href="./assets/hardware/vision-frame.webp" />
     <link rel="stylesheet" href="./assets/site.css?v=dot-field" />
-    <link rel="stylesheet" href="./assets/demo.css?v=apple-hardware" />
-    <script src="./assets/demo.js" defer></script>
+    <link rel="stylesheet" href="./assets/demo.css?v=desktop-2" />
+    <script src="./assets/demo.js?v=desktop-2" defer></script>
     <script src="./assets/platforms.js?v=preview-fit" defer></script>
     <link rel="stylesheet" href="./assets/device-models.css?v=preview-fit" />
     <script src="./assets/device-view.js?v=preview-fit" defer></script>
@@ -83,6 +83,7 @@
                   <button data-menu="apps" class="app-name">Finder</button>
                   <button data-menu="file">File</button>
                   <button data-menu="view">View</button>
+                  <svg class="mac-status" aria-hidden="true" viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4q7-6 14 0M4 7q4-4 8 0m-5 3 1 1 1-1"/><rect x="21" y="3" width="14" height="8" rx="2"/><path d="M37 5v4M23 7h9" stroke-width="3"/></svg>
                   <span class="mac-time">9:41 AM</span>
                 </div>
                 <section class="mac-window" aria-label="Demo window">
@@ -94,8 +95,19 @@
                     </div>
                     <button data-action="back" class="finder-back" aria-label="Back to Projects" hidden>‹</button>
                     <strong class="window-title">Projects</strong>
+                    <button class="finder-view" data-action="list" aria-label="Switch Finder view"><svg aria-hidden="true"><use href="./assets/demo/icons.svg#list"/></svg></button>
                   </div>
-                  <div class="window-body"></div>
+                  <div class="window-content">
+                    <nav class="finder-sidebar" aria-label="Finder locations">
+                      <small>Favorites</small>
+                      <button data-action="home" data-location="Projects">Projects</button>
+                      <button data-action="open-file" data-file="Design" data-location="Design">Design</button>
+                      <button data-action="open-file" data-file="Notes" data-location="Notes">Notes</button>
+                      <button data-action="open-file" data-file="Reference" data-location="Reference">Reference</button>
+                    </nav>
+                    <div class="window-body"></div>
+                  </div>
+                  <div class="finder-status"></div>
                 </section>
                 <div class="mac-dock" role="group" aria-label="Mac Dock">
                   <button data-action="finder" aria-label="Open Finder"><img src="./assets/demo/finder.png" alt="" /></button>
