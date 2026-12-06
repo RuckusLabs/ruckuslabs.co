@@ -33,9 +33,11 @@
     <link rel="stylesheet" href="./assets/site.css?v=store-badges" />
     <link rel="stylesheet" href="./assets/demo.css?v=desktop-2" />
     <script src="./assets/demo.js?v=desktop-2" defer></script>
+    <link rel="stylesheet" href="./assets/switcher.css?v=glass1" />
+    <script src="./assets/switcher.js?v=glass1" defer></script>
     <script src="./assets/platforms.js?v=store-badges" defer></script>
     <link rel="stylesheet" href="./assets/device-models.css?v=duo-outline" />
-    <script src="./assets/device-view.js?v=rotate-only" defer></script>
+    <script src="./assets/device-view.js?v=glass-tabs" defer></script>
     <script src="./assets/dot-field.js?v=1" defer></script>
   </head>
   <body class="home limen-background">
@@ -60,6 +62,7 @@
           <label title="Apple TV"><input type="radio" name="platform" value="tv" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M6 20h12"/></svg>Apple TV</span></label>
           <label title="Vision Pro"><input type="radio" name="platform" value="vision" /><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10c.3-2.9 3.9-4.7 10-4.7s9.7 1.8 10 4.7c.3 3.8-.8 7.1-3.3 8.2-1.9.8-3.5-.2-5-2a2.1 2.1 0 0 0-3.4 0c-1.5 1.8-3.1 2.8-5 2C2.8 17.1 1.7 13.8 2 10Z"/><path d="M5.7 9.3c1.2-.9 3.1-1.2 5.2-1.3"/></svg>Vision Pro</span></label>
         </fieldset>
+        <div id="device-switcher"></div>
         <div class="store-actions">
           <span class="store-status">Coming soon to the App Store</span>
           <a class="store-download" hidden><img src="./assets/badges/app-store.svg" width="120" height="40" alt="Download on the App Store" /></a>

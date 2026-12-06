@@ -1,0 +1,38 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components/liquid-glass";
+@source "./switcher.tsx";
+
+.platforms.glass-ready { display: none !important; }
+#device-switcher:empty { display: none; }
+#device-switcher {
+  width: min(100%, 26rem);
+  margin-bottom: 1rem;
+}
+#device-switcher .device-glass {
+  width: 100%;
+  padding: 4px;
+  gap: 0;
+  background: rgb(255 255 255 / 25%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 64%);
+}
+.device-glass [role="radio"] {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  flex-direction: column;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: #344440;
+  font: 500 clamp(.68rem, 2.7vw, .8rem)/1.15 var(--sans);
+}
+.device-glass [role="radio"][aria-checked="true"] { color: var(--ink); }
+.device-glass .device-icon, .device-glass .device-icon svg {
+  display: block; width: 20px; height: 20px;
+}
+.device-glass .device-icon svg {
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}

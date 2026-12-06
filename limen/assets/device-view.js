@@ -120,10 +120,15 @@
   });
   reduced.addEventListener("change",reset);
   function prepareDevice(event){
-    const choice=event.target.closest("label")?.querySelector("input");
-    if(engine && choice && !choice.checked) engine.load(choice.value).catch(()=>{});
+    const value = event.target.closest("label")?.querySelector("input")?.value
+      || event.target.closest('[role="radio"]')?.querySelector("[data-platform]")?.dataset.platform;
+    if (engine && value && value !== platforms.querySelector("input:checked").value) {
+      engine.load(value).catch(()=>{});
+    }
   }
-  for(const event of ["pointerover","focusin","pointerdown"]) platforms.addEventListener(event,prepareDevice);
+  for (const control of [platforms, document.getElementById("device-switcher")]) {
+    for (const event of ["pointerover", "focusin", "pointerdown"]) control.addEventListener(event, prepareDevice);
+  }
   platforms.addEventListener("change",select);
   document.addEventListener("visibilitychange",()=>document.hidden?stop():animate());
   new ResizeObserver(resize).observe(view);

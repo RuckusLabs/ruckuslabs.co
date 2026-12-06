@@ -1,0 +1,18 @@
+{
+  "name": "limen-platform-switcher",
+  "private": true,
+  "scripts": {
+    "build": "esbuild switcher.tsx --bundle --jsx=automatic --minify --define:process.env.NODE_ENV='\"production\"' --banner:js=\"/*! Liquid Glass UI | Copyright (c) 2026 Bilal Abdullah Gürşen | MIT: see switcher-LICENSE.txt */\" --outfile=../../limen/assets/switcher.js && tailwindcss -i styles.css -o ../../limen/assets/switcher.css --minify"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5"
+  }
+}
