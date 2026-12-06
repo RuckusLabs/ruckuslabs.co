@@ -68,7 +68,7 @@
   });
   canvas.addEventListener("webglcontextrestored",setup);
   async function setup(){
-    try { const module=await import("./hardware/renderer.js?v=duo-aperture");engine=module.create(canvas); }
+    try { const module=await import("./hardware/renderer.js?v=black-finishes");engine=module.create(canvas); }
     catch { engine=null; }
     select();
   }

@@ -14,7 +14,7 @@ const hardware = {
 };
 
 async function loadModel(id) {
-  const response = await fetch(new URL(id+".bin.gz",import.meta.url));
+  const response = await fetch(new URL(id+".bin.gz"+(id==="iphone" || id==="mac" ? "?v=black" : ""),import.meta.url));
   if (!response.ok) throw Error("Could not load "+id);
   let bytes = await response.arrayBuffer();
   if (new Uint8Array(bytes)[0]===0x1f) {

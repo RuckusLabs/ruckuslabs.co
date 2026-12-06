@@ -14,7 +14,7 @@
 .device-view.is-dragging, .device-view.is-dragging * { cursor:grabbing !important; }
 .session[data-platform="mac"] .has-mesh .duo-screen::after { display:none; }
 .session[data-platform="vision"] .has-mesh .duo-screen { box-shadow:0 0 0 1px #ffffff88,0 5px 16px #16222726; }
-.session[data-platform="iphone"] { --frame:url("./hardware/iphone-frame.webp"); --display-inset:11.64% 11.633% 11.909% 11.63%; --display-radius:7.24% / 10.30%; }
+.session[data-platform="iphone"] { --frame:url("./hardware/iphone-frame.webp?v=black"); --display-inset:11.64% 11.633% 11.909% 11.63%; --display-radius:7.24% / 10.30%; }
 /* Follow the inner display perimeter of the Duo mesh at every preview size. */
 .session[data-platform="iphone"] .device-view .duo-screen {
   border-radius: 0;
@@ -33,7 +33,7 @@
   );
 }
 .session[data-platform="ipad"] { --frame:url("./hardware/ipad-frame.webp"); --display-inset:7.235% 10.1% 8.03% 10.097%; --display-radius:1.8% / 2.3%; }
-.session[data-platform="mac"] { --frame:url("./hardware/mac-frame.webp"); --display-inset:12.632% 21.068% 33.291% 21.065%; --display-radius:2%; }
+.session[data-platform="mac"] { --frame:url("./hardware/mac-frame.webp?v=black"); --display-inset:12.632% 21.068% 33.291% 21.065%; --display-radius:2%; }
 .session[data-platform="tv"] { --frame:url("./hardware/tv-frame.webp?v=pedestal"); --display-inset:8.5% 11.8% 29.9% 11.8%; --display-radius:2px; }
 .session[data-platform="vision"] { --frame:url("./hardware/vision-frame.webp"); --display-inset:12.3% 12% 32.5% 12%; --display-radius:2.5% / 4%; }
 
