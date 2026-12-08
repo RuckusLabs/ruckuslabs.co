@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ddff55" />
-    <title>Help &amp; support | Limen</title>
+    <title>Help &amp; Support | Limen</title>
     <meta
       name="description"
       content="Connect Limen to your computer, learn the controls, and get help from Ruckus Labs."
     />
-    <meta property="og:title" content="Help &amp; support | Limen" />
+    <meta property="og:title" content="Help &amp; Support | Limen" />
     <meta
       property="og:description"
       content="Connect Limen to your computer, learn the controls, and get help from Ruckus Labs."
@@ -23,7 +23,7 @@
     />
     <meta property="og:image:alt" content="Limen. Your Mac. From your iPhone." />
     <link rel="icon" type="image/png" href="../assets/icon.png?v=5" />
-    <link rel="stylesheet" href="../assets/document.css?v=dot-field" />
+    <link rel="stylesheet" href="../assets/document.css?v=aligned" />
     <script defer src="../assets/dot-field.js?v=1"></script>
   </head>
   <body class="limen-background">
@@ -39,7 +39,7 @@
     </header>
     <main id="main" class="document wrap">
       <header>
-        <h1>Help &amp; support</h1>
+        <h1>Help &amp; Support</h1>
         <p>
           Start with a Mac on your local network or tailnet. You’ll need its hostname or IP
           address and permission to use Screen Sharing.
@@ -100,7 +100,8 @@
               device or tap a dot beneath it to switch Macs. Drag the device
               itself to rotate it, or tap it to connect. On iPad, you can
               also choose a Mac from the Computers list when it is visible.
-              Tap the pencil to edit the selected Mac’s name and appearance.
+              Tap the pencil to edit its name and appearance. Choose
+              <strong>Remove Computer</strong> in the editor to delete the saved connection.
             </p>
           </details>
           <details open>
@@ -113,6 +114,24 @@
               keyboard button if needed, and tap <strong>Done</strong> to
               dismiss it.
             </p>
+          </details>
+          <details>
+            <summary>How do I send Mac shortcuts to the remote Mac?</summary>
+            <p>Click inside the remote desktop. In <strong>Remote Desktop Controls</strong>,
+              turn on <strong>Capture Mac System Shortcuts</strong>. For physical
+              ⌘Tab and ⌘Space, choose <strong>Enable Direct Shortcut Capture</strong>
+              and grant Limen Accessibility access on the Mac running the viewer.
+              You can also choose <strong>Send Command-Tab</strong> or
+              <strong>Open Remote Spotlight</strong> in the controls.</p>
+          </details>
+          <details>
+            <summary>How do I use Duo, Apple TV, or Apple Vision Pro?</summary>
+            <p>On Duo, open <strong>Laptop layout</strong> in the session controls
+              to put the keyboard and trackpad below the remote desktop.
+              On Apple TV, select a saved Mac with the Siri Remote, choose
+              <strong>Control desktop</strong> to move the pointer, or choose
+              <strong>Keyboard</strong> to enter text. On Vision Pro, choose a
+              computer from the library to open its desktop in a spatial window.</p>
           </details>
           <details>
             <summary>Can I use a physical keyboard and mouse?</summary>
@@ -159,7 +178,7 @@
               Select a computer in the library and tap the pencil to edit it.
               <strong>Connect automatically on open</strong> uses the password
               saved for that computer. Under <strong>App security</strong>, you
-              can turn Face ID or Touch ID access on or off on supported
+              can turn Face ID, Touch ID, or Optic ID access on or off on supported
               devices.
             </p>
           </details>
@@ -170,7 +189,8 @@
             <summary>Limen can’t reach my computer.</summary>
             <p>
               Make sure the remote computer is awake, its VNC service is
-              running, and both devices are online in Tailscale. Compare the
+              running, and both devices are on the same local network or connected
+              to the same tailnet. Compare the
               saved address and port with your server. If the hostname fails,
               try the computer’s Tailscale IP. Check that your tailnet rules
               allow the connection.
@@ -199,7 +219,8 @@
           <details>
             <summary>Which devices and builds can I use?</summary>
             <p>
-              The app targets iOS 18, iPadOS 18, and macOS 15 or later. Beta
+              Limen supports iOS 18, iPadOS 18, macOS 15, tvOS 26, and
+              visionOS 26 or later on the corresponding device. Beta
               access is by invitation through TestFlight. Feature availability
               depends on the installed build.
               <a href="https://testflight.apple.com/"

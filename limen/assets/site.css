@@ -190,7 +190,7 @@ footer nav span {
 }
 
 @media (min-width: 54.001rem) {
-  .home .hero { width: min(88rem, calc(100% - 2 * clamp(1.25rem, 3vw, 4rem))); }
+  .home .wrap { width: min(88rem, calc(100% - 2 * clamp(1.25rem, 3vw, 4rem))); }
 }
 
 @media (max-width: 54rem) {

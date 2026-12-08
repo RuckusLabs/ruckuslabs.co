@@ -1,7 +1,8 @@
-@import url("./site.css?v=dot-field");
+@import url("./site.css?v=aligned");
+
+.wrap { max-width: 42rem; }
 
 .document.wrap {
-  max-width: 42rem;
   padding-block: clamp(1.75rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5rem);
 }
 .document h1,

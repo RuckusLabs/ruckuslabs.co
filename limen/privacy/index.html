@@ -23,7 +23,7 @@
     />
     <meta property="og:image:alt" content="Limen. Your Mac. From your iPhone." />
     <link rel="icon" type="image/png" href="../assets/icon.png?v=5" />
-    <link rel="stylesheet" href="../assets/document.css?v=dot-field" />
+    <link rel="stylesheet" href="../assets/document.css?v=aligned" />
     <script defer src="../assets/dot-field.js?v=1"></script>
   </head>
   <body class="limen-background">
@@ -40,7 +40,7 @@
     <main id="main" class="document wrap">
       <header>
         <h1>Privacy policy</h1>
-        <p>Effective November 30, 2026<br />Ruckus Labs, LLC</p>
+        <p>Effective December 8, 2026<br />Ruckus Labs, LLC</p>
       </header>
       <article>
         <section id="connection">
@@ -49,8 +49,9 @@
             Limen is a VNC viewer made by Ruckus Labs, LLC. The app connects to
             the computer address you enter. The remote computer supplies the
             screen image and receives the input you send, including pointer
-            movements and keystrokes. Clipboard content you share also passes
-            between the two devices.
+            movements and keystrokes. With Shared Clipboard enabled, copied content can pass between
+            the devices during a session. If you enable remote audio and the
+            server supports it, sound from the remote computer plays on your device.
           </p>
           <p>
             Ruckus Labs does not operate a relay for Limen sessions, receive the
@@ -88,13 +89,19 @@
             off <strong>Remember password</strong>.
           </p>
           <p>
-            Where app lock is available, Apple handles Face ID, Touch ID, or
-            your passcode. Limen receives the authentication result. Ruckus Labs
+            On supported devices, Apple handles Face ID, Touch ID, Optic ID,
+            or device passcode authentication. Limen receives the authentication result. Ruckus Labs
             cannot access your facial data, fingerprint, or device passcode.
           </p>
         </section>
         <section id="services">
           <h2>Tailscale and Apple</h2>
+          <p>
+            For some Mac models, Limen downloads device artwork from Apple
+            and caches it locally. The request identifies the artwork and exposes
+            your network IP address to Apple. Saved computer addresses, passwords,
+            and desktop previews stay out of that request.
+          </p>
           <p>
             If you use Tailscale, it provides the network connection under its
             own privacy policy. When you use TestFlight, Apple may collect beta
@@ -113,6 +120,8 @@
         <section id="website">
           <h2>This website and support</h2>
           <p>
+            The interactive demo runs in your browser with a sample desktop.
+            Text entered in its Notes window is held in memory until the page is reloaded.
             This site serves its fonts and images with the page. We do not add
             advertising trackers or analytics scripts. GitHub Pages hosts this
             site and logs visitor IP addresses for security. Cloudflare also
