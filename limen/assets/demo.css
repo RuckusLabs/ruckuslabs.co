@@ -14,7 +14,7 @@
 .duo-screen { container-type:inline-size; position:absolute; inset:var(--display-inset); overflow:hidden; border-radius:var(--display-radius); background:black; }
 .session button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .duo button { background: transparent; border: 0; padding: 0; }
-.duo button:focus-visible, .duo textarea:focus-visible { outline: 2px solid #ddff55; outline-offset: -2px; }
+.duo button:focus-visible { outline: 2px solid #ddff55; outline-offset: -2px; }
 .duo button:disabled { opacity: .5; cursor: default; }
 .mac-desktop { position: absolute; inset: 0; overflow: hidden; background: #18343b; }
 .mac-surface { width: 100%; height: 100%; position: relative; overflow: hidden; background: url("./demo/golden-gate-sunset.webp") center / cover; transform-origin: var(--pointer-x, 50%) var(--pointer-y, 50%); }
@@ -22,11 +22,18 @@
 .mac-bar, .window-header, .lights, .mac-dock, .remote-hud, .demo-keys .key-row { display: flex; align-items: center; }
 /* Desktop chrome scales with the remote display, including on the narrow outer screen. */
 .mac-bar { height: 3.5cqw; max-height: 7%; padding-inline: 1.6cqw; gap: .9cqw; background: #19262f85; backdrop-filter: blur(8px); font: 500 1.42cqw/1 -apple-system,BlinkMacSystemFont,sans-serif; }
+/* Keep menu contents inside the Duo display’s rounded top corners. */
+.session[data-platform="iphone"] .mac-bar {
+  box-sizing: border-box;
+  padding-inline: 8.5cqw;
+  padding-top: .65cqw;
+  height: 4.4cqw;
+}
 .mac-bar button { height: 100%; padding-inline: .32cqw; }
 .mac-bar button:hover, .mac-bar button[aria-expanded="true"] { background: #ffffff24; }
 .mac-bar button:first-child svg { width: 1.35cqw; height: 1.6cqw; }
 .mac-bar .app-name { font-weight: 680; }
-.mac-status { width: 4.4cqw; height: 1.6cqw; margin-left: auto; }
+.mac-status { width: 6.8cqw; height: 1.6cqw; margin-left: auto; }
 .mac-time { white-space: nowrap; }
 .mac-window { position: absolute; left: 15%; top: 20%; width: 70%; height: 56%; display:flex; flex-direction:column; overflow:hidden; border-radius:1.5cqw; background:#252627; border:1px solid #ffffff4d; box-shadow:0 1.6cqw 3.2cqw #07121e65; font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
 .mac-window.maximized { left:1% !important; top:7% !important; width:98%; height:80%; }
@@ -186,3 +193,5 @@
 }
 .session[data-platform="mac"] .remote-hud [data-action] { display:none; }
 .session[data-platform="mac"] .remote-hud button[data-menu] { visibility:visible; opacity:1; }
+
+.duo .demo-note:focus-visible { outline: 1px solid #ffffff60; outline-offset: -1px; }
