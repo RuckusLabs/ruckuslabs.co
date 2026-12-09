@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+import argparse
 import json
 import xml.etree.ElementTree as ET
 
@@ -61,8 +62,12 @@ def local_path(url, source):
     return path / 'index.html' if path.is_dir() else path
 
 
-pages = [ROOT / 'index.html']
-for directory in ('work', 'somatic', 'trace'):
+sections = ('work', 'somatic', 'trace', 'limen')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--section', choices=sections, help='Check one section and its sitemap entries.')
+section = parser.parse_args().section
+pages = [] if section else [ROOT / 'index.html']
+for directory in ([section] if section else sections):
     pages.extend(sorted((ROOT / directory).rglob('*.html')))
 canonicals, titles, indexable = set(), set(), set()
 errors = []
@@ -80,6 +85,11 @@ for source in pages:
         assert canonical == expected, f'Canonical mismatch: {canonical} != {expected}'
         assert canonical not in canonicals, 'Duplicate canonical'
         canonicals.add(canonical)
+        if source.is_relative_to(ROOT / 'limen'):
+            graph = [node for data in page.structured_data for node in data.get('@graph', [])]
+            assert any(n.get('@type') == 'WebPage' and n.get('url') == canonical for n in graph), 'Missing canonical WebPage JSON-LD'
+            if canonical == ORIGIN + '/limen/':
+                assert any(n.get('@type') == 'SoftwareApplication' and n.get('name') == 'Limen' for n in graph), 'Missing Limen app JSON-LD'
         if 'noindex' not in (page.meta.get('robots') or '').lower().replace(',', ' ').split():
             indexable.add(canonical)
         for ref in page.references + [page.meta.get('og:image', ''), page.meta.get('twitter:image', '')]:
@@ -96,7 +106,8 @@ assert not errors, '\n'.join(errors)
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 urls = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert len(urls) == len(set(urls)), 'Duplicate sitemap URLs'
-assert set(urls) == indexable, 'Sitemap does not match indexable canonical pages'
+section_urls = {url for url in urls if not section or url.startswith(f'{ORIGIN}/{section}/')}
+assert section_urls == indexable, 'Sitemap does not match indexable canonical pages'
 assert f'Sitemap: {ORIGIN}/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 assert (ROOT / 'robots.txt').read_text() == (ROOT / 'static/robots.txt').read_text()
 print(f'Passed: {len(pages)} pages, unique titles and canonicals, H1s, descriptions, local assets/links, social URLs, JSON-LD, sitemap, and robots.txt.')
