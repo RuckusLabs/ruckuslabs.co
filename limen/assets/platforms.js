@@ -2,7 +2,6 @@
   const choices = document.querySelector(".platforms");
   const demo = document.querySelector("#session-demo");
   const link = document.querySelector(".beta");
-  const storeStatus = document.querySelector(".store-status");
   const storeLink = document.querySelector(".store-download");
   const platforms = {
     iphone: {name: "iPhone", demo: "an unfolded iPhone Duo"},
@@ -13,11 +12,7 @@
   };
   function updateStore(current, platform) {
     const store = current === "mac" ? "Mac App Store" : "App Store";
-    storeStatus.textContent = "Coming soon to the " + store;
-    storeStatus.hidden = Boolean(platform.storeURL);
-    // Preview launch artwork on the local site before the store listings open.
-    const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-    storeLink.hidden = !platform.storeURL && !localPreview;
+    storeLink.hidden = !platform.storeURL;
     const image = storeLink.querySelector("img");
     image.src = "./assets/badges/" + (platform.badge || "app-store.svg");
     image.alt = "Download on the " + store;

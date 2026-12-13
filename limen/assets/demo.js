@@ -234,6 +234,7 @@
       ], {duration:180, easing:settle});
     }
   }
+  const tryDemo = document.querySelector(".try-demo");
   const initialAnchor = document.createComment("Limen demo");
   demo.before(initialAnchor);
   const dialog = document.createElement("dialog");
@@ -242,6 +243,7 @@
   document.body.append(dialog);
   function expanded() { return dialog.open; }
   function setExpandLabel(active) {
+    find("figcaption").hidden = !active;
     const btn = find("figcaption button");
     btn.setAttribute("aria-expanded",String(active));
     btn.querySelector("span").textContent = active ? "Exit expanded demo" : "Expand demo";
@@ -257,7 +259,12 @@
   }
   dialog.addEventListener("close", () => {
     dismissMenu(); initialAnchor.after(demo); setExpandLabel(false);
-    find("figcaption button").focus({preventScroll:true});
+    tryDemo.focus({preventScroll:true});
+  });
+  tryDemo.addEventListener("click", () => {
+    if (!state.connected) connect(true);
+    toggleExpanded();
+    dispatch("notes");
   });
   dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 
@@ -485,5 +492,5 @@
   showWindow("Finder");
   find(".session-poster").hidden = true;
   duo.hidden = false;
-  find("figcaption").hidden = false;
+  tryDemo.hidden = false;
 })();
