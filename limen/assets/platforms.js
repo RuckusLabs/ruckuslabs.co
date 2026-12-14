@@ -3,11 +3,12 @@
   const demo = document.querySelector("#session-demo");
   const link = document.querySelector(".beta");
   const storeLink = document.querySelector(".store-download");
+  const storeURL = storeLink.href;
   const platforms = {
-    iphone: {name: "iPhone", demo: "an unfolded iPhone Duo"},
-    ipad: {name: "iPad", demo: "a 13-inch M5 iPad Pro in landscape"},
+    iphone: {name: "iPhone", storeURL, demo: "an unfolded iPhone Duo"},
+    ipad: {name: "iPad", storeURL, demo: "a 13-inch M5 iPad Pro in landscape"},
     mac: {name: "Mac", badge: "mac-app-store.svg", demo: "a MacBook Pro"},
-    tv: {name: "Apple TV", demo: "an Apple TV display"},
+    tv: {name: "Apple TV", storeURL, demo: "an Apple TV display"},
     vision: {name: "Vision Pro", demo: "Apple Vision Pro with the Dual Knit Band and a floating Mac desktop"}
   };
   function updateStore(current, platform) {
