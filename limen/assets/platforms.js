@@ -9,7 +9,7 @@
     ipad: {name: "iPad", storeURL, demo: "a 13-inch M5 iPad Pro in landscape"},
     mac: {name: "Mac", badge: "mac-app-store.svg", demo: "a MacBook Pro"},
     tv: {name: "Apple TV", storeURL, demo: "an Apple TV display"},
-    vision: {name: "Vision Pro", demo: "Apple Vision Pro with the Dual Knit Band and a floating Mac desktop"}
+    vision: {name: "Vision Pro", storeURL, demo: "Apple Vision Pro with the Dual Knit Band and a floating Mac desktop"}
   };
   function updateStore(current, platform) {
     const store = current === "mac" ? "Mac App Store" : "App Store";
