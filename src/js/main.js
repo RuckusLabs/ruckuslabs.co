@@ -1,6 +1,6 @@
 import { initCarousel } from './modules/carousel.js';
 import { initLightbox, openLightbox, closeLightbox } from './modules/lightbox.js';
-import { initModal, openModal, closeModal } from './modules/projects.js';
+import { initModal, openModal, closeModal } from './modules/projects.js?v=limen-2';
 import { initTestimonials } from './modules/testimonials.js';
 import { initThemeToggle } from './modules/theme.js';
 import { initScrollAnimations } from './modules/scroll.js';

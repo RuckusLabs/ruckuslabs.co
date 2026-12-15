@@ -38,6 +38,12 @@
   transform: translateZ(0);
 }
 
+.project-thumb > img {
+  display: block;
+  margin: 1px;
+  border-radius: 23%;
+}
+
 .project-thumb--filter {
   filter: var(--logo-filter);
 }

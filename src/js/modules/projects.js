@@ -370,7 +370,7 @@ export const PROJECTS = {
     name: 'Trace',
     tag: 'Product · Brand · Web',
     description: "Trace overlays screenshots on any app so designers and developers can compare an implementation pixel by pixel. Built for macOS.",
-    logo: './src/images/logos/trace-mini.svg',
+    logo: './trace/favicon-196x196.png',
     hero: './src/images/work/trace/trace-hero.png',
     link: 'https://ruckuslabs.co/trace/',
     linkText: 'Download',
@@ -629,6 +629,9 @@ export function initModal() {
 
   // Open on project row click (latest + archives)
   document.querySelectorAll('.project-row, .archive-row').forEach((row) => {
+    // Keep the project page reachable if the HTML is newer than the cached data.
+    if (!PROJECTS[row.dataset.project]) return;
+
     row.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

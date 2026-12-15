@@ -10,14 +10,14 @@
 /* Components */
 @import url("./components/theme-toggle.css");
 @import url("./components/button.css");
-@import url("./components/modal.css");
+@import url("./components/modal.css?v=limen-2");
 @import url("./components/lightbox.css");
 
 /* Sections */
 @import url("./sections/logo-carousel.css");
 @import url("./sections/about.css");
 @import url("./sections/work-intro.css");
-@import url("./sections/projects.css");
+@import url("./sections/projects.css?v=limen-2");
 @import url("./sections/archives.css");
 @import url("./sections/pricing.css");
 @import url("./sections/testimonials.css");
