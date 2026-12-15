@@ -83,6 +83,12 @@
   color: var(--fg);
 }
 
+.modal[data-slug="limen"] .modal-close {
+  --muted: #002233b3;
+  --fg: #002233;
+  text-shadow: none;
+}
+
 .modal-hero-wrap {
   margin: -48px -48px 28px;
   overflow: hidden;

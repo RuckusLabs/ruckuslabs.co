@@ -96,7 +96,7 @@ for (const [slug, project] of Object.entries(PROJECTS)) {
     <nav aria-label="Back to studio"><a class="project-back" href="/#work">← Ruckus Labs / All projects</a></nav>
     <article>
       <header class="project-page-header">
-        ${project.hero ? image(project.hero, `${project.name} project overview`, 'project-page-hero', false) : image(project.logo, project.name, 'modal-logo', false)}
+        ${project.hero ? image(project.hero, project.heroAlt || `${project.name} project overview`, 'project-page-hero', false) : image(project.logo, project.name, 'modal-logo', false)}
         <h1 class="project-page-title">${escape(project.name)}</h1>
         <p class="modal-tag">${escape(project.tag)}</p>
         <p class="modal-description">${escape(project.description)}</p>

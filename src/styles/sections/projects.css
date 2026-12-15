@@ -67,6 +67,12 @@
   text-overflow: ellipsis;
 }
 
+.project-tag--wrap {
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+
 .project-open {
   flex-shrink: 0;
   color: var(--muted);

@@ -195,6 +195,26 @@ export const PROJECTS = {
       },
     ],
   },
+  limen: {
+    name: 'Limen',
+    tag: 'Product Design, Development',
+    description: "Limen lets you use your Mac’s apps and files from an iPhone, iPad, Apple TV, Apple Vision Pro, or another Mac. Connect over your local network or through Tailscale.",
+    logo: './limen/assets/icon.png',
+    hero: './src/images/work/limen/limen-hero.jpg',
+    heroAlt: 'Limen on iPad, MacBook, and iPhone',
+    link: '/limen/',
+    linkText: 'Visit Limen',
+    sections: [
+      {
+        heading: 'One desktop, five platforms',
+        body: "On iPhone, the screen doubles as a trackpad. Tap to click or tap with two fingers to right-click. On iPad, you can use a keyboard and mouse. On another Mac, you can send shortcuts like Command-Tab to the remote desktop.",
+        images: [
+          { src: './limen/assets/platforms/tv.jpg', title: 'Apple TV', caption: 'Move the pointer and type with the Siri Remote.' },
+          { src: './limen/assets/platforms/vision.jpg', title: 'Apple Vision Pro', caption: 'Place your Mac desktop in a window anywhere in the room.' },
+        ],
+      },
+    ],
+  },
   'little-herb-places': {
     name: 'Little Herb Places',
     tag: 'Brand Identity, Narrative, Web Design',
@@ -529,9 +549,10 @@ export function openModal(slug) {
 
   const { heroWrap, heroImg, logoImg, imagesEl, titleEl, tagEl, descEl, linkEl, sectionsEl } = el;
 
+  el.modal.dataset.slug = slug;
   if (data.hero) {
     heroImg.src = data.hero;
-    heroImg.alt = data.name;
+    heroImg.alt = data.heroAlt || data.name;
     heroWrap.style.display = '';
     logoImg.style.display = 'none';
   } else {
