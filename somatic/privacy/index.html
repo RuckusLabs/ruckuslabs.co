@@ -77,11 +77,11 @@
 
   <main class="legal-content">
   <h1>Privacy Policy</h1>
-  <p class="meta">Last updated: October 27, 2026</p>
+  <p class="meta">Updated December 14, 2026</p>
 
   <div class="highlight highlight-info">
     <strong>The short version</strong>
-    Your training data is stored on your device. Somatic has no user accounts, advertising, or third-party analytics. Apple Health, links you choose to share, exported backups, and external websites have separate data flows described below.
+    Somatic stores your training history on your iPhone. You can use it without a Somatic account. You choose whether to connect Apple Health, record a route, share a Routine, or export a backup. The app has no ads or third-party analytics.
   </div>
 
   <h2>1. Overview</h2>
@@ -91,44 +91,48 @@
   <p>Depending on the features you use, local data includes:</p>
   <ul>
     <li>Sessions, Movements, sets, weights, reps, timed-set durations, rest settings, personal records, and workout notes</li>
-    <li>Cardio distances, pace, elevation, GPS routes, laps, and heart-rate summaries</li>
+    <li>Cardio distances, pace, elevation, GPS routes, laps, splits, intervals, and heart-rate summaries</li>
     <li>Meditation practice settings, active mindful intervals, and notes</li>
     <li>Saved Routines, Session cards, sections, and custom Movements</li>
-    <li>Your optional profile details, including name, photo, body weight, birth year, goals, training preferences, and exclusions</li>
-    <li>Soreness check-ins, Soma suggestions and feedback, planning information, and app preferences</li>
+    <li>Your optional profile details, including name, photo, body weight, birth year, gender, body map preferences, goals, training preferences, and exclusions</li>
+    <li>Equipment setup names, available equipment, maximum weight per dumbbell, soreness check-ins, Soma suggestions, adjustments, feedback, and app preferences</li>
   </ul>
+  <p>Somatic saves workout progress on the device so you can return to an active Session or an unfinished summary. While a workout is minimized, the navigation bar can show elapsed time, a rest countdown, or a paused state.</p>
   <p>Device backups or transfers provided by Apple may include app data according to your device settings. Somatic does not provide its own cloud sync. Files and links you choose to export are described below.</p>
 
   <h2>3. Apple Health</h2>
   <p>Apple Health access is optional and controlled by the permissions you grant. Somatic can request permission to read heart rate, active energy, resting heart rate, heart-rate variability (HRV), sleep, step count, VO₂ max, and workouts. These signals support workout displays, history charts, and Soma's training context.</p>
-  <p>For physical workouts, Somatic can write workouts, active energy, and walking/running or cycling distance to Apple Health. Meditation requests permission to write mindful minutes. Only active meditation intervals are saved; meditation does not start a physical workout or collect heart rate.</p>
+  <p>For physical workouts, Somatic can request write access for workouts, active energy, heart rate, and walking, running, or cycling distance. Meditation uses separate permission to save active mindful minutes. It does not start a physical workout or collect heart rate.</p>
+  <p>If a workout save to Apple Health is interrupted, Somatic can keep a pending export on your device. When you reopen the app, it can check Health for the workout using a local Session identifier and retry an outstanding save if access is still enabled.</p>
   <p>Somatic does not sell Health data, use it for advertising, or send it to an external AI service. Apple manages the Health store and any Health syncing you enable. Permission availability and sensor connectivity affect which readings the app can show; missing data is not a medical finding.</p>
   <p>You can review or revoke permissions in the Health app or iOS Settings. Deleting information inside Somatic does not automatically remove information already saved to Apple Health.</p>
 
   <h2>4. Location and maps</h2>
-  <p>With your permission, Somatic uses precise location during GPS-enabled outdoor cardio Sessions to calculate distance, pace, elevation, and a route. An active Session can continue receiving location updates while the app is in the background or your phone is locked. Tracking stops when the Session is finished or discarded; manual pause stops location updates until you resume.</p>
+  <p>With your permission, Somatic uses precise location during GPS-enabled outdoor cardio Sessions to calculate distance, pace, elevation, and a route. An active Session can continue receiving location updates while the app is in the background or your phone is locked. Swiping down to minimize a Session keeps tracking active. A manual pause stops location updates until you resume. Finishing or discarding the Session stops tracking.</p>
   <p>Recorded routes are stored with your local Session history. Maps use Apple's map services, which may make network requests under Apple's policies. You can revoke access in Settings → Privacy &amp; Security → Location Services → Somatic.</p>
 
   <h2>5. Photos</h2>
   <p>If you select a profile or background photo, Somatic stores a local copy for display in the app. Somatic does not automatically upload these images to us.</p>
 
   <h2>6. Soma and on-device intelligence</h2>
-  <p>Soma uses your logged training, preferences, check-ins, and available Health signals to prepare workout suggestions. Supported Apple Intelligence features use Apple's on-device Foundation Models framework. The app does not send this context to an external AI service. Feature availability depends on your device and system settings; the app also uses its own local planning rules.</p>
+  <p>Soma uses your logged Movements, weights, reps, durations, equipment limits, check-ins, and available Health signals to suggest a Session. Local rules calculate training targets. On supported devices, Apple’s on-device Foundation Models framework can help select a plan. Somatic does not send your training context to an external AI service. Local planning works without Apple Intelligence.</p>
 
   <h2>7. Notifications and Live Activities</h2>
   <p>Workout sounds, timer alerts, meditation bells, reminders, and inactivity nudges use on-device scheduling. Live Activities can show workout details and controls on your Lock Screen and in Dynamic Island. Anyone who can see those surfaces may be able to see the displayed information. You control notification and Live Activity permissions in iOS Settings.</p>
 
   <h2>8. Optional sharing links</h2>
-  <p>When you choose to share a Session template or a section of Session cards, Somatic creates a link containing its workout prescription. This can include titles, Movement names, equipment, target sets, reps, weights or durations, rest settings, and superset pairings. It is a prescription to reuse, rather than a full export of your completed workout record.</p>
+  <p>When you choose to share a Session template or a section of Session cards, Somatic creates a link containing its workout prescription. This can include titles, Movement names, equipment, target sets, reps, weights or durations, rest settings, and superset pairings. The recipient can reuse the workout plan. Your full training history stays out of the link.</p>
   <p>The link contains a compressed, encoded payload in a URL query parameter. Encoding is not encryption. Anyone with the link can access its contents. If the link is requested by a browser, link-preview service, messaging service, or website host, the URL and payload may be transmitted to that service and may appear in its logs or history.</p>
   <p>Review titles and workout details before sharing, and share only with people and services you trust. The receiving app or service handles the link under its own privacy policy.</p>
 
   <h2>9. Imports and exported backups</h2>
-  <p>You can import a Strong CSV, restore a Somatic backup, or choose to export your data. Current backups are compressed JSON files (<code>.json.gz</code>); older JSON backups can also be restored. Backups can contain sensitive information, including your profile, workout history, routes, notes, and Soma-related records.</p>
+  <p>You can import a Strong CSV, restore a Somatic backup, or choose to export your data. Current backups are compressed JSON files (<code>.json.gz</code>). Older JSON backups can also be restored. Backups can contain sensitive information, including your profile, workout history, routes, notes, saved equipment setups, and Soma-related records.</p>
   <p>The app creates the export locally and opens the system share sheet. The destination you select, such as Files, iCloud Drive, Mail, or another app, determines where the file goes and how it is handled. Compression is not encryption. Store and share backups carefully. We do not receive a copy unless you choose to send one to us.</p>
 
   <h2>10. External services and support</h2>
   <p>Somatic does not include advertising SDKs or third-party analytics or crash-reporting SDKs. Apple services, including the App Store, Health, Maps, and system diagnostics, are governed by Apple's terms and settings. Opening support pages, demonstration links, or other external websites sends ordinary web requests to those sites, which may receive your IP address, browser information, and requested URL.</p>
+  <p>Apple processes trials and purchases. Somatic can store a verified trial date and an app transaction identifier locally to check access and restore the original trial period. Ruckus Labs does not receive your payment card details from the app.</p>
+  <p>This website is hosted on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, which logs visitor IP addresses for security. It loads typefaces from <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts</a>. Your browser contacts Google to request the font files.</p>
   <p>If you email support, we receive the message and any information or attachments you choose to include. Do not include Health records or backups unless you intend to share them for support.</p>
 
   <h2>11. Retention and deletion</h2>

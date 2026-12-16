@@ -1,13 +1,10 @@
-# Hero app recordings
+# Somatic 1.2 homepage clips
 
-Native H.264 simulator recordings from the isolated Somatic review build on iPhone 18 Pro (iOS 27), using sample workout data and dark appearance. Recorded October 27, 2026.
+These five silent H.264 clips were recorded on December 14, 2026 on the iPhone 17 simulator using the 1.2.0 (67) interface and sample training data. Each clip shows a native screen at 24 fps. The site adds the hardware frame.
 
-- `hero-strength.mp4`: active strength Session: first set complete, second row checked, rest timer slides in, then the third row becomes active without opening the keyboard.
-- `hero-breathing.mp4`: guided breathing practice with the native animated guide.
-- `hero-cardio.mp4`: outdoor cardio with heart-rate zones as the primary metric.
+- `hero-strength.mp4` shows the running strength clock and rest countdown after two completed sets.
+- `hero-cardio.mp4` follows a sample outdoor run with Zone 3 selected.
+- `hero-breathing.mp4` shows the Even breathing guide as the controls fade.
+- `hero-sessions-dark.mp4` and `hero-sessions-light.mp4` show the animated Session cards in both appearances.
 
-The supplied iPhone 18 Pro hardware is layered above the videos, with the video reaching beneath its display edges. Existing framed stills are the fallback. Videos are muted and inline, with overlapping playback to blend each loop seam while the device is visible. Reduced-motion preferences retain stills; mobile only loads the center intro phone’s recording. The appearance card uses native light and dark Sessions recordings with moving gradients; the breathing card reuses the intro practice recording. Sample heart rates vary during strength and cardio.
-
-Capture work uses a temporary copy of the app; the app repository is unchanged.
-
-- `hero-sessions-dark.mp4` and `hero-sessions-light.mp4`: native Sessions card gradient movements in each appearance.
+The matching framed WebP stills remain visible until playback begins and for visitors who prefer reduced motion. Of the three hero devices, only the center device plays on mobile.
