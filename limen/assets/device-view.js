@@ -44,27 +44,33 @@
   }
   function reset() { stop();yaw=restingYaw;hoverYaw=0;manual=false;paint();animate(); }
   let engine, request=0;
-  function fallback(){
+  function showPreview(){
     renderer=null;display=null;stop();canvas.remove();view.classList.remove("has-mesh");
     for(const key of ["transform","width","height","--radius"]) device.style.removeProperty(key);
-    reset();
+    paint();
   }
   async function select(){
     const token=++request, platform=platforms.querySelector("input:checked").value;
-    if(!engine){figure.dataset.platform=platform;fallback();return;}
+    // The lightweight frames are preloaded. Always switch the interactive
+    // desktop immediately, even on a cold cache or with WebGL unavailable.
+    if(figure.dataset.platform!==platform){
+      figure.dataset.platform=platform;
+      yaw=restingYaw;hoverYaw=0;manual=false;
+      showPreview();
+    }
+    if(!engine)return;
     try {
       const model=await engine.load(platform);
       if(token!==request)return;
-      figure.dataset.platform=platform;
       const m=engine.select(platform,model);
       display=m.screen;pitch=m.pitch;
       view.prepend(canvas);view.classList.add("has-mesh");
       device.style.width=display.w/10+"%";device.style.height=display.h/7+"%";
-      renderer=engine;width=view.clientWidth;reset();resize();
-    } catch { if(token===request){figure.dataset.platform=platform;fallback();} }
+      renderer=engine;resize();animate();
+    } catch { if(token===request)showPreview(); }
   }
   canvas.addEventListener("webglcontextlost",event=>{
-    event.preventDefault();++request;engine=null;fallback();
+    event.preventDefault();++request;engine=null;showPreview();
   });
   canvas.addEventListener("webglcontextrestored",setup);
   async function setup(){
@@ -119,15 +125,20 @@
     paint();
   });
   reduced.addEventListener("change",reset);
+  let warmup;
   function prepareDevice(event){
+    clearTimeout(warmup);
     const value = event.target.closest("label")?.querySelector("input")?.value
       || event.target.closest('[role="radio"]')?.querySelector("[data-platform]")?.dataset.platform;
-    if (engine && value && value !== platforms.querySelector("input:checked").value) {
-      engine.load(value).catch(()=>{});
-    }
+    if (!engine || !value || value===figure.dataset.platform) return;
+    // Don't fetch several megabytes for every tab the pointer passes over.
+    if(event.type==="pointerover"){
+      if(event.pointerType==="mouse") warmup=setTimeout(()=>engine?.load(value).catch(()=>{}),120);
+    } else engine.load(value).catch(()=>{});
   }
   for (const control of [platforms, document.getElementById("device-switcher")]) {
     for (const event of ["pointerover", "focusin", "pointerdown"]) control.addEventListener(event, prepareDevice);
+    control.addEventListener("pointerleave",()=>clearTimeout(warmup));
   }
   platforms.addEventListener("change",select);
   document.addEventListener("visibilitychange",()=>document.hidden?stop():animate());
