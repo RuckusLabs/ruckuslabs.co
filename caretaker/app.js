@@ -25,9 +25,9 @@ import {
   notificationChoice,
   recentCare,
   empty,
-} from './common.js?v=b6a65161c413';
-import { admin, loadReport, refreshShiftLabels } from './admin.js?v=b6a65161c413';
-import { groceries } from './groceries.js?v=b6a65161c413';
+} from './common.js?v=f99fac50e9e4';
+import { admin, loadReport, refreshShiftLabels } from './admin.js?v=f99fac50e9e4';
+import { groceries } from './groceries.js?v=f99fac50e9e4';
 
 const main = $('main');
 const header = $('header');
@@ -95,7 +95,7 @@ function login() {
         : 'Sign in with your four-digit PIN for the number ending in ' + last + '.'
       : 'Enter the last 4 digits of your phone number.';
   main.innerHTML = `<div class="entry">
-    <div class="picture" role="img" aria-label="An orange tabby and a fluffy cat sitting at Elsie’s garden door"></div>
+    <div class="picture" role="img" aria-label="A calico and a fluffy dark tabby sitting together at Elsie’s garden door"></div>
     <section class="login-box">
       ${dateLine()}<h1>${title}</h1><p class="intro">${esc(intro)}</p>
       <form data-form="login">
