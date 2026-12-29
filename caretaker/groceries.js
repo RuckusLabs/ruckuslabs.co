@@ -1,4 +1,4 @@
-import { $, esc, icon, ui, when, empty, modal, footer, dialog, api, toast } from './common.js?v=775313a632cf';
+import { $, esc, icon, ui, when, empty, modal, footer, dialog, api, toast } from './common.js?v=ca5338ee68da';
 
 const needed = () => ui.data.groceries.filter((item) => !item.bought);
 
