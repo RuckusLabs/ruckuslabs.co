@@ -25,9 +25,9 @@ import {
   notificationChoice,
   recentCare,
   empty,
-} from './common.js?v=5c6e0b67918d';
-import { admin, loadReport, refreshShiftLabels } from './admin.js?v=5c6e0b67918d';
-import { groceries } from './groceries.js?v=5c6e0b67918d';
+} from './common.js?v=b6a65161c413';
+import { admin, loadReport, refreshShiftLabels } from './admin.js?v=b6a65161c413';
+import { groceries } from './groceries.js?v=b6a65161c413';
 
 const main = $('main');
 const header = $('header');
@@ -45,6 +45,28 @@ const registration =
 const digits = (name, label, secret = false) => `<label class="digits"><span class="sr">${label}</span>
   <input type="${secret ? 'password' : 'text'}" aria-label="${label}" name="${name}" autocomplete="off" inputmode="numeric" maxlength="4" minlength="4" pattern="[0-9]{4}" required data-secret="${secret}">
   ${[0, 1, 2, 3].map(() => '<span class="digit" aria-hidden="true"></span>').join('')}</label>`;
+
+// A phone keyboard may shrink the whole page or just the visible part of it.
+let loginWidth, loginHeight;
+function fitLogin() {
+  const viewport = window.visualViewport;
+  const body = document.body;
+  if (!body.classList.contains('login')) return;
+  // Keep the form steady between releasing an input and tapping Continue.
+  const active = document.activeElement.matches('.login-box input') || body.classList.contains('typing');
+  if (!active || loginWidth !== innerWidth) {
+    loginWidth = innerWidth;
+    loginHeight = innerHeight;
+  }
+  const height = viewport?.height ?? innerHeight;
+  const typing = active && (viewport?.scale ?? 1) === 1 && Math.max(loginHeight, innerHeight) - height > 100;
+  body.classList.toggle('typing', typing);
+  if (typing) body.style.setProperty('--login-height', Math.ceil(height + (viewport?.offsetTop ?? 0)) + 'px');
+  else body.style.removeProperty('--login-height');
+}
+window.visualViewport?.addEventListener('resize', fitLogin);
+window.visualViewport?.addEventListener('scroll', fitLogin);
+window.addEventListener('resize', fitLogin);
 
 function login() {
   document.body.className = 'login';
@@ -100,6 +122,7 @@ function login() {
       }
     </section></div>`;
   if (last) main.querySelector('input')?.focus({ preventScroll: true });
+  fitLogin();
 }
 document.addEventListener('input', (e) => {
   if (!e.target.matches('.digits input')) return;
@@ -379,6 +402,7 @@ function draw() {
   clearInterval(timer);
   if (!ui.data.user) return login();
   document.body.className = 'signed';
+  document.body.style.removeProperty('--login-height');
   nav();
   main.innerHTML =
     ui.tab === 'house' ? household() : ui.data.user.admin ? admin() : ui.tab === 'schedule' ? schedule() : shift();
