@@ -4,7 +4,7 @@ export const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=77ac9a27be76#${name}"></use></svg>`;
+export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=286098e8ec6a#${name}"></use></svg>`;
 export const brand = `<a class="brand" href="./"><img src="./mark.svg" alt="">Caretaker</a>`;
 export const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const kindIcon = (k) => icon(k === 'morning' ? 'sun' : 'moon');
@@ -52,7 +52,7 @@ export function toast(text) {
 }
 const apiHost = $('meta[name="caretaker-api"]')?.content || '';
 const storageKey = 'caretaker-session';
-export async function api(path, data) {
+export async function api(path, data, signal) {
   const device = localStorage.getItem('caretaker-device') || crypto.randomUUID();
   localStorage.setItem('caretaker-device', device);
   const headers = { 'X-Caretaker-Device': device };
@@ -61,7 +61,12 @@ export async function api(path, data) {
   const res = await fetch(
     apiHost + '/api/' + path,
     data
-      ? { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+      ? {
+          signal,
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        }
       : { headers },
   );
   const result = await res.json();
@@ -100,3 +105,31 @@ export const timeFields = (
   plan,
 ) => `<div class="split"><label>Starts<input type="time" name="start" value="${plan.start}" required></label>
   <label>Ends<input type="time" name="end" value="${plan.end}" required></label></div>`;
+
+// One reading per explicit user action. Some browsers leave permission prompts open
+// beyond the geolocation timeout, so also bound the wait for the whole request.
+export function getPosition() {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => finish({ error: 'timeout' }), 15000);
+    function finish(result) {
+      clearTimeout(timer);
+      resolve(result);
+    }
+    try {
+      if (!navigator.geolocation) return finish({ error: 'unavailable' });
+      navigator.geolocation.getCurrentPosition(
+        ({ coords, timestamp }) =>
+          finish({
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+            accuracy: coords.accuracy,
+            timestamp,
+          }),
+        (err) => finish({ error: err.code === 1 ? 'denied' : err.code === 3 ? 'timeout' : 'unavailable' }),
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 },
+      );
+    } catch {
+      finish({ error: 'unavailable' });
+    }
+  });
+}
