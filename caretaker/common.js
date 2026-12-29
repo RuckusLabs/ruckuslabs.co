@@ -4,7 +4,7 @@ export const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=ca5338ee68da#${name}"></use></svg>`;
+export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=5c6e0b67918d#${name}"></use></svg>`;
 export const brand = `<a class="brand" href="./"><img src="./cats-192.png" alt="">Caretaker</a>`;
 export const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const kindIcon = (k) => icon(k === 'morning' ? 'sun' : 'moon');

@@ -25,9 +25,9 @@ import {
   notificationChoice,
   recentCare,
   empty,
-} from './common.js?v=ca5338ee68da';
-import { admin, loadReport, refreshShiftLabels } from './admin.js?v=ca5338ee68da';
-import { groceries } from './groceries.js?v=ca5338ee68da';
+} from './common.js?v=5c6e0b67918d';
+import { admin, loadReport, refreshShiftLabels } from './admin.js?v=5c6e0b67918d';
+import { groceries } from './groceries.js?v=5c6e0b67918d';
 
 const main = $('main');
 const header = $('header');
