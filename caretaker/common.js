@@ -4,7 +4,7 @@ export const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=06e81119d624#${name}"></use></svg>`;
+export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=cf28968fc656#${name}"></use></svg>`;
 export const brand = `<a class="brand" href="./"><img src="./cats-192.png?v=cats2" alt="">Caretaker</a>`;
 export const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const kindIcon = (k) => icon(k === 'morning' ? 'sun' : 'moon');
@@ -219,13 +219,19 @@ export function locationChoice(phase) {
     skip: home ? null : { position: null },
   });
 }
+export function reminderText() {
+  const start = 'Get schedule updates and a reminder 15 minutes before your shift.';
+  return ui.data.user.clockOutReminders === false
+    ? start
+    : start + ' We’ll also remind you at shift end and 15 minutes later if you’re still clocked in.';
+}
 export function notificationChoice(admin) {
   return permissionChoice({
     symbol: 'bell-ring',
     title: admin ? 'Get care alerts?' : 'Want shift reminders?',
     description: admin
       ? 'Get alerts about missed check-ins, location issues, urgent feedback and supply requests.'
-      : 'We’ll remind you 15 minutes before your shift starts and when it’s time to clock out. If you’re still clocked in 15 minutes later, we’ll remind you again.',
+      : reminderText(),
     detail: 'Use your own device. Alerts stay on after sign-out. You can turn them off anytime using the bell.',
     yes: 'Enable notifications',
     no: 'Not now',
