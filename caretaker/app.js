@@ -26,9 +26,9 @@ import {
   reminderText,
   recentCare,
   empty,
-} from './common.js?v=cf28968fc656';
-import { admin, loadReport, refreshShiftLabels } from './admin.js?v=cf28968fc656';
-import { groceries } from './groceries.js?v=cf28968fc656';
+} from './common.js?v=fb8e636c4845';
+import { admin, loadReport, refreshShiftLabels } from './admin.js?v=fb8e636c4845';
+import { groceries } from './groceries.js?v=fb8e636c4845';
 
 const main = $('main');
 const header = $('header');
