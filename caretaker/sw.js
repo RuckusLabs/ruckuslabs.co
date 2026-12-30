@@ -1,4 +1,4 @@
-import { spanishNotice } from './messages.js?v=d1fc408fe868';
+import { spanishNotice } from './messages.js?v=72c23e75b84e';
 async function pushText(body, notice) {
   if (notice) return body;
   try {
