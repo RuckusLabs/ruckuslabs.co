@@ -4,7 +4,7 @@ export const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=fb8e636c4845#${name}"></use></svg>`;
+export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=f19731700b36#${name}"></use></svg>`;
 export const brand = `<a class="brand" href="./"><img src="./cats-192.png?v=cats2" alt="">Caretaker</a>`;
 export const cap = (s) => s[0].toUpperCase() + s.slice(1);
 export const kindIcon = (k) => icon(k === 'morning' ? 'sun' : 'moon');
@@ -51,6 +51,7 @@ export function toast(text) {
   tid = setTimeout(() => ($('#toast').hidden = true), 4000);
 }
 const apiHost = $('meta[name="caretaker-api"]')?.content || '';
+const apiRegion = $('meta[name="caretaker-region"]')?.content;
 const storageKey = 'caretaker-session';
 export async function api(path, data, signal) {
   const device = localStorage.getItem('caretaker-device') || crypto.randomUUID();
@@ -58,8 +59,10 @@ export async function api(path, data, signal) {
   const headers = { 'X-Caretaker-Device': device };
   const token = sessionStorage.getItem(storageKey);
   if (apiHost && token) headers.Authorization = 'Bearer ' + token;
+  const url = new URL(apiHost + '/api/' + path, location.origin);
+  if (apiRegion) url.searchParams.set('forceFunctionRegion', apiRegion);
   const res = await fetch(
-    apiHost + '/api/' + path,
+    url,
     data
       ? {
           signal,
