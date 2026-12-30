@@ -28,9 +28,9 @@ import {
   empty,
   content,
   translationStatus,
-} from './common.js?v=51001b441275';
-import { admin, loadReport, refreshShiftLabels } from './admin.js?v=51001b441275';
-import { groceries } from './groceries.js?v=51001b441275';
+} from './common.js?v=d1fc408fe868';
+import { admin, loadReport, refreshShiftLabels } from './admin.js?v=d1fc408fe868';
+import { groceries } from './groceries.js?v=d1fc408fe868';
 import {
   spanish,
   tr,
@@ -40,9 +40,9 @@ import {
   selectLanguage,
   syncPushLanguage,
   flags,
-} from './language.js?v=51001b441275';
-import { spanishNotice } from './messages.js?v=51001b441275';
-import { translateDisplayed, clearTranslations } from './translate.js?v=51001b441275';
+} from './language.js?v=d1fc408fe868';
+import { spanishNotice } from './messages.js?v=d1fc408fe868';
+import { translateDisplayed, clearTranslations } from './translate.js?v=d1fc408fe868';
 
 const main = $('main');
 function inboxText(body) {
