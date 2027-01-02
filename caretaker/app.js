@@ -28,9 +28,9 @@ import {
   empty,
   content,
   translationStatus,
-} from './common.js?v=7fde5055cb91';
-import { admin, loadReport, refreshShiftLabels, reportWeek } from './admin.js?v=7fde5055cb91';
-import { groceries } from './groceries.js?v=7fde5055cb91';
+} from './common.js?v=08808357892c';
+import { admin, loadReport, refreshShiftLabels, reportWeek } from './admin.js?v=08808357892c';
+import { groceries } from './groceries.js?v=08808357892c';
 import {
   spanish,
   tr,
@@ -40,9 +40,9 @@ import {
   selectLanguage,
   syncPushLanguage,
   flags,
-} from './language.js?v=7fde5055cb91';
-import { spanishNotice } from './messages.js?v=7fde5055cb91';
-import { translateDisplayed, clearTranslations } from './translate.js?v=7fde5055cb91';
+} from './language.js?v=08808357892c';
+import { spanishNotice } from './messages.js?v=08808357892c';
+import { translateDisplayed, clearTranslations } from './translate.js?v=08808357892c';
 
 const main = $('main');
 function inboxText(body) {
@@ -63,7 +63,7 @@ languageFor(adminPath);
 if (spanish()) $('.care-loading').lastChild.textContent = 'Abriendo Caretaker…';
 const registration =
   'serviceWorker' in navigator
-    ? navigator.serviceWorker.register('./sw.js', { type: 'module' }).catch(() => null)
+    ? navigator.serviceWorker.register('./sw.js?v=08808357892c', { type: 'module', updateViaCache: 'none' }).catch(() => null)
     : null;
 const digits = (name, label, secret = false) => `<label class="digits"><span class="sr">${label}</span>
   <input type="${secret ? 'password' : 'text'}" aria-label="${label}" name="${name}" autocomplete="off" inputmode="numeric" maxlength="4" minlength="4" pattern="[0-9]{4}" required data-secret="${secret}">
