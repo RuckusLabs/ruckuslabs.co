@@ -13,9 +13,9 @@ import {
   api,
   toast,
   content,
-} from './common.js?v=08808357892c';
-import { spanish, tr } from './language.js?v=08808357892c';
-import { groceryKey, findGrocery } from './grocery-match.js?v=08808357892c';
+} from './common.js?v=f31bdd91d8e1';
+import { spanish, tr } from './language.js?v=f31bdd91d8e1';
+import { groceryKey, findGrocery } from './grocery-match.js?v=f31bdd91d8e1';
 
 const needed = () => ui.data.groceries.filter((item) => !item.bought);
 

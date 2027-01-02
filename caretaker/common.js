@@ -1,5 +1,5 @@
-import { label, spanish, tr } from './language.js?v=08808357892c';
-import { translateDisplayed } from './translate.js?v=08808357892c';
+import { label, spanish, tr } from './language.js?v=f31bdd91d8e1';
+import { translateDisplayed } from './translate.js?v=f31bdd91d8e1';
 
 export const $ = (selector) => document.querySelector(selector);
 export const esc = (value) =>
@@ -7,7 +7,7 @@ export const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=08808357892c#${name}"></use></svg>`;
+export const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="./icons.svg?v=f31bdd91d8e1#${name}"></use></svg>`;
 export const brand = `<a class="brand" href="./"><img src="./cats-192.png?v=cats2" alt="">Caretaker</a>`;
 // Only explicit read-only fields are translated. Keep inputs and API values untouched.
 export function content(text) {

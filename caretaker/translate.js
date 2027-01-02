@@ -46,7 +46,7 @@ async function load(file) {
   return response.arrayBuffer();
 }
 async function start() {
-  worker = new Worker(new URL('./translator-worker.js?v=08808357892c', import.meta.url));
+  worker = new Worker(new URL('./translator-worker.js?v=f31bdd91d8e1', import.meta.url));
   const current = worker;
   worker.onerror = () => {
     if (current === worker) stop();
@@ -98,7 +98,7 @@ const grocery = new Map(
 
 async function translate(source) {
   const visit = session;
-  const { detect } = await import('./detect.js?v=08808357892c');
+  const { detect } = await import('./detect.js?v=f31bdd91d8e1');
   if (visit !== session) return source;
   // Treat individual lines separately so a bilingual announcement stays readable.
   const lines = source.split(/(\n+)/);
